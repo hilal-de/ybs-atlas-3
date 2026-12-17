@@ -1,0 +1,351 @@
+(window.YBS = window.YBS || []).push({
+id: "ybs308", code: "YBS308U", name: "Sosyal Ağ Analizi", short: "Sosyal Ağ Analizi", sem: 6, color: "#c3b5ff", mid: 4,
+about: "Ağ bilimi ve sosyal ağların temel kavramları: düğüm, bağlantı, derece, yol, yoğunluk; ağ türleri, ölçekten bağımsız ağlar ve kuvvet yasası, topluluk bulma, merkezîlik ölçüleri ve Pajek ile NodeXL yazılımlarıyla ağ çizimi ve analizi.",
+exam: "En çok soru “Temel Kavramlar” ünitesinden geliyor: düğüm, bağlantı, derece, iç/dış derece, yol, uzaklık, çap, yarıçap, bileşen, yoğunluk. Yönsüz ağda en fazla bağlantı sayısı n(n-1)/2 formülü her dönem çıkıyor. Kuvvet yasası ve ölçekten bağımsızlık, küçük dünya, kümelenme katsayısı, derece-yakınlık-arasındalık merkezîliği, tam/tek bağlantı (complete/single linkage) ve Pajek ile NodeXL menü komutları sık sorulur.",
+units: [
+{
+title: "Ağ Bilimi ve Sosyal Ağlar", freq: 2,
+hook: "Dünyadaki herhangi iki insanın ortalama altı tanıdık zinciriyle birbirine bağlı olduğunu duymuşsundur. Bu bir şehir efsanesi değil, ağ biliminin ölçtüğü bir gerçek.",
+focus: ["Ağ (network) ve çizge (graph) kavramları; ağ bilimi", "Çizge kuramının doğuşu: Euler ve Königsberg köprüleri (1736)", "Sosyal ağ ve sosyal ağ analizinin (SAA) tanımı; sosyometri ve Moreno", "Milgram'ın küçük dünya deneyi ve altı derece ayrılık", "Ağ biliminin kullanım alanları: sosyal medya, salgın, internet, biyoloji, ulaşım, örgütler"],
+lessons: [
+{h: "Ağ nedir?", t: "**Ağ (network)**, birbirleriyle ilişkili öğelerden oluşan yapıdır. Öğelere **düğüm (node, vertex, aktör)**, aralarındaki ilişkilere **bağlantı (link, edge, kenar, bağ)** denir. Ağın matematiksel gösterimine **çizge (graf)** denir: G = (V, E); V düğümler, E bağlantılar kümesidir.\n\nÖrnekler: Arkadaşlık ağında düğümler kişiler, bağlantılar arkadaşlıklardır. İnternette düğümler web sayfaları, bağlantılar köprülerdir (hyperlink). Havayolu ağında düğümler havalimanları, bağlantılar uçuşlardır. Hücrede düğümler proteinler, bağlantılar etkileşimlerdir.\n\n**Ağ bilimi**, bu çok farklı sistemlerin **ortak yapısal özelliklerini** inceleyen disiplinler arası bir alandır; matematik (çizge kuramı), fizik, bilgisayar bilimi ve sosyolojiden beslenir. 1990'ların sonunda büyük veri ve internetle hızla gelişti (Watts-Strogatz 1998, Barabási-Albert 1999).",
+ d: {type: "net", h: 40, r: 18, nodes: [{id: "A", x: 12, y: 20, l: "A"}, {id: "B", x: 38, y: 6, l: "B"}, {id: "C", x: 38, y: 34, l: "C"}, {id: "D", x: 64, y: 20, l: "D", hl: 1}, {id: "E", x: 88, y: 8, l: "E"}, {id: "F", x: 88, y: 32, l: "F"}], edges: [["A", "B"], ["A", "C"], ["B", "C"], ["B", "D"], ["C", "D"], ["D", "E"], ["D", "F"]], label: "6 düğüm, 7 bağlantı"},
+ c: ["Bir ağda öğeler arasındaki ilişkiyi gösteren yapıya ne ad verilir?", ["Bağlantı (kenar)", "Düğüm", "Bileşen"], 0, "Düğümler öğeleri, bağlantılar ilişkileri gösterir."]},
+{h: "Königsberg köprüleri", t: "Çizge kuramı 1736'da **Leonhard Euler**'in **Königsberg'in yedi köprüsü** problemiyle doğdu. Soru şuydu: Şehrin dört kara parçasını birbirine bağlayan yedi köprünün her birinden **yalnızca bir kez** geçerek bir tur atılabilir mi?\n\nEuler kara parçalarını **düğüm**, köprüleri **bağlantı** olarak gösterdi ve sorunun yanıtının şehrin haritasına değil **bağlantıların yapısına** bağlı olduğunu kanıtladı. Böyle bir yolun var olabilmesi için **tek dereceli düğüm sayısının 0 veya 2** olması gerekir. Königsberg'de dört kara parçasının dördü de tek dereceli olduğundan yanıt **hayır**dır.\n\nBu çalışmanın asıl önemi: **yapı (topoloji), ağın ne yapabileceğini belirler**. Bu fikir bugün de ağ biliminin temelidir.",
+ d: {type: "net", h: 44, r: 18, nodes: [{id: "N", x: 50, y: 4, l: "K", s: "kuzey"}, {id: "S", x: 50, y: 40, l: "G", s: ""}, {id: "I", x: 20, y: 22, l: "A", s: "ada"}, {id: "E", x: 85, y: 22, l: "D"}], edges: [["I", "N", "1"], ["I", "S", "2"], ["I", "E", "5"], ["N", "E", "3"], ["S", "E", "3"]], label: "Kara parçaları düğüm, köprüler bağlantı (A-K ve A-G arasında ikişer köprü)"},
+ tip: "Çizge kuramının babası Euler (1736, Königsberg).",
+ c: ["Çizge kuramının başlangıcı kabul edilen Königsberg köprüleri problemini çözen bilim insanı kimdir?", ["Leonhard Euler", "Stanley Milgram", "Jacob Moreno"], 0, "Euler 1736'da problemi düğüm ve bağlantılarla modelledi."]},
+{h: "Sosyal ağ ve sosyal ağ analizi", t: "**Sosyal ağ**, kişiler, gruplar veya kurumlar (**aktörler**) ile aralarındaki **sosyal ilişkilerden** (arkadaşlık, iş birliği, bilgi alışverişi, ticaret, aile bağı) oluşan yapıdır. Facebook, Instagram gibi platformlar sosyal ağların dijital örnekleridir ama sosyal ağ kavramı bunlardan çok daha eskidir.\n\n**Sosyal Ağ Analizi (SAA)**, aktörler arasındaki ilişkilerin yapısını çizge kuramı ve istatistik yöntemleriyle inceleyen yaklaşımdır. Bireylerin özelliklerine değil, **ilişkilere ve ilişki örüntülerine** odaklanır: Kim merkezde? Kim iki grubu birleştiren köprü? Hangi alt gruplar var?\n\nSAA'nın kökeni **Jacob Moreno**'nun 1930'larda geliştirdiği **sosyometri** ve **sosyogram** (kişileri nokta, ilişkileri çizgi olarak gösteren çizim) çalışmalarına dayanır.",
+ c: ["Kişileri nokta, aralarındaki ilişkileri çizgi olarak gösteren ilk sosyal ağ çizimlerine ne ad verilir?", ["Sosyogram", "Histogram", "Dendrogram"], 0, "Moreno'nun sosyogramı SAA'nın öncüsüdür."]},
+{h: "Küçük dünya ve uygulama alanları", t: "1967'de **Stanley Milgram** ABD'nin ortasındaki rastgele kişilerden, tanımadıkları bir hedef kişiye (Boston'da bir borsacı) mektubu **yalnızca kişisel tanıdıkları aracılığıyla** ulaştırmalarını istedi. Ulaşan mektuplar ortalama **5-6 aracıdan** geçti. Bu bulgu **“altı derece ayrılık”** ve **küçük dünya** kavramlarının kaynağıdır: Çok büyük ağlarda bile herhangi iki düğüm arasındaki ortalama uzaklık şaşırtıcı biçimde kısadır. Facebook verileriyle yapılan güncel çalışmalarda bu sayı yaklaşık 3,5'e düşmüştür.\n\nAğ biliminin kullanım alanları: **salgın hastalıkların yayılması** ve aşılama stratejileri; **sosyal medya** analizi ve etkileyici (influencer) bulma; **pazarlama** ve ağızdan ağıza yayılım; **terör ve suç ağlarının** çözümlenmesi; **örgütlerde** bilgi akışı ve gizli liderler; **internet ve elektrik şebekesi** dayanıklılığı; **biyoloji** (protein, beyin ağları); **ulaşım** ağları.",
+ d: {type: "flow", items: ["Nebraska'daki kişi", "tanıdık 1", "tanıdık 2", "…", "Boston'daki hedef"], label: "Milgram 1967: ortalama ~6 adım"},
+ c: ["Herhangi iki insanın ortalama altı tanıdık zinciriyle birbirine bağlı olduğunu gösteren deneyi kim yapmıştır?", ["Stanley Milgram", "Leonhard Euler", "Albert-László Barabási"], 0, "Milgram'ın 1967 küçük dünya deneyi."]}
+],
+cards: [
+["Düğüm", "Ağdaki öğe: kişi, sayfa, havalimanı (node, vertex, aktör)."],
+["Bağlantı", "Düğümler arası ilişki (link, edge, kenar)."],
+["Çizge", "Ağın matematiksel gösterimi: G = (V, E)."],
+["Euler, 1736", "Königsberg köprüleri; çizge kuramının başlangıcı."],
+["Königsberg sonucu", "Her köprüden bir kez geçilerek tur atılamaz (4 tek dereceli düğüm)."],
+["Sosyal ağ", "Aktörler ve aralarındaki sosyal ilişkilerden oluşan yapı."],
+["SAA", "İlişkilerin yapısını inceleyen analiz; bireye değil ilişkiye odaklanır."],
+["Sosyometri / sosyogram", "Jacob Moreno, 1930'lar; SAA'nın kökeni."],
+["Milgram, 1967", "Küçük dünya deneyi; ortalama ~6 aracı."],
+["Küçük dünya", "Büyük ağlarda bile düğümler arası ortalama uzaklığın kısa olması."]
+],
+quiz: [
+["Ağ biliminde ağı oluşturan öğelere ne ad verilir?", ["Düğüm", "Bağlantı", "Yol", "Bileşen", "Çap"], 0, "Node / vertex / aktör."],
+["Çizge kuramının doğuşu kabul edilen problem hangisidir?", ["Königsberg köprüleri", "Gezgin satıcı", "Dört renk", "Küçük dünya", "Altı derece ayrılık"], 0, "Euler, 1736."],
+["Milgram'ın deneyinde mektupların hedefe ulaşması için ortalama kaç aracı gerekmiştir?", ["5-6", "1-2", "10-12", "20", "100"], 0, "Altı derece ayrılık kavramı buradan doğdu."],
+["Sosyometri ve sosyogram kavramlarını geliştiren kişi kimdir?", ["Jacob Moreno", "Leonhard Euler", "Paul Erdős", "Duncan Watts", "Mark Granovetter"], 0, "Moreno 1930'larda sosyogramı geliştirdi."],
+["Sosyal ağ analizinin temel odak noktası nedir?", ["Aktörler arasındaki ilişkiler ve örüntüleri", "Bireylerin yaş ve gelirleri", "Yalnızca sosyal medya paylaşımları", "Bilgisayar donanımları", "Anket yanıtlarının ortalaması"], 0, "SAA ilişkisel bir yaklaşımdır."],
+["Aşağıdakilerden hangisi ağ biliminin uygulama alanlarından biri değildir?", ["Bir bireyin boy uzunluğunun ölçülmesi", "Salgın yayılımının modellenmesi", "Etkileyici sosyal medya hesaplarının bulunması", "Elektrik şebekesinin dayanıklılığı", "Suç ağlarının çözümlenmesi"], 0, "Tekil bireysel ölçüm ilişkisel değildir."],
+["Euler'e göre bir ağda her bağlantıdan yalnızca bir kez geçen bir yolun bulunabilmesi için tek dereceli düğüm sayısı kaç olmalıdır?", ["0 veya 2", "1", "3", "4", "En az 5"], 0, "Königsberg'de 4 tek dereceli düğüm vardı."],
+["Çok büyük ağlarda bile herhangi iki düğüm arasındaki ortalama uzaklığın kısa olması hangi kavramla ifade edilir?", ["Küçük dünya", "Ölçekten bağımsızlık", "Yoğunluk", "Bileşen", "Hiyerarşi"], 0, "Small world özelliği."]
+]
+},
+{
+title: "Temel Kavramlar", freq: 3,
+hook: "Bir ağa bakıp “şu kişi popüler”, “bu ikisi birbirine uzak”, “bu grup çok sıkı” demek kolay. Ağ bilimi bu sezgileri ölçülebilir sayılara çevirir: derece, uzaklık, çap, yoğunluk.",
+focus: ["Düğüm, bağlantı, komşu, derece; ortalama derece", "Yönlü ağlarda iç derece (in-degree) ve dış derece (out-degree)", "En fazla bağlantı sayısı: yönsüz n(n-1)/2, yönlü n(n-1); yoğunluk", "Yürüyüş, iz ve yol; en kısa yol (geodesic), uzaklık, çap, yarıçap, dışmerkezlik", "Bağlantılı ağ, bileşen, dev bileşen, köprü ve kesme noktası", "Komşuluk matrisi ve bağlantı listesi"],
+lessons: [
+{h: "Derece", t: "İki düğüm arasında bağlantı varsa bu düğümler **komşudur**. Bir düğümün **derecesi (degree)**, ona doğrudan bağlı **bağlantı sayısıdır** (yani birinci dereceden komşu sayısı). Derecesi 0 olan düğüme **yalıtılmış (izole) düğüm** denir.\n\nYönsüz ağda tüm derecelerin toplamı bağlantı sayısının **iki katıdır** (her bağlantı iki uca dokunur): Σk = 2L. **Ortalama derece** = 2L / n.\n\n**Yönlü ağlarda** (takip, e-posta gönderme, alıntı) bağlantıların yönü vardır: **İç derece (in-degree)**: düğüme **gelen** bağlantı sayısı; popülerlik, **prestij ve etki** göstergesidir (bir hesabın takipçi sayısı). **Dış derece (out-degree)**: düğümden **çıkan** bağlantı sayısı; **etkinlik / girişkenlik** göstergesidir (takip ettiği hesap sayısı). Toplam derece = iç + dış.",
+ d: {type: "net", dir: 1, h: 40, r: 18, nodes: [{id: "A", x: 15, y: 8, l: "A"}, {id: "B", x: 15, y: 34, l: "B"}, {id: "C", x: 50, y: 20, l: "C", hl: 1, s: "iç 3 / dış 1"}, {id: "D", x: 85, y: 8, l: "D"}, {id: "E", x: 85, y: 34, l: "E"}], edges: [["A", "C"], ["B", "C"], ["D", "C"], ["C", "E"]], label: "C: iç derece 3, dış derece 1"},
+ ex: "5 düğüm ve 6 bağlantılı yönsüz bir ağda derecelerin toplamı 2 × 6 = 12, ortalama derece 12 / 5 = 2,4'tür.",
+ tip: "Yönlü ağda etkiyi / prestiji iç derece, girişkenliği dış derece gösterir.",
+ c: ["Yönlü bir ağda bir düğüme gelen bağlantıların sayısına ne ad verilir?", ["İç derece", "Dış derece", "Yoğunluk"], 0, "In-degree; takipçi sayısı gibi."]},
+{h: "En fazla bağlantı ve yoğunluk", t: "n düğümlü bir ağda olabilecek **en fazla bağlantı sayısı**:\n\n**Yönsüz ağ**: n(n-1)/2. Her düğüm diğer n-1 düğüme bağlanabilir, her bağlantı iki kez sayıldığı için 2'ye bölünür. **Yönlü ağ**: n(n-1) (A→B ve B→A ayrı sayılır).\n\nTüm olası bağlantıların var olduğu ağa **tam (complete) ağ** denir. **Yoğunluk (density)**, var olan bağlantıların olası en fazla bağlantıya oranıdır: yönsüzde **D = L / [n(n-1)/2] = 2L / [n(n-1)]**. 0 ile 1 arasındadır; 1 tam ağdır. Gerçek sosyal ağlar genellikle **seyrektir (sparse)**: yoğunlukları çok düşüktür.",
+ d: {type: "bars", items: [["n=5", 10, "10 bağlantı"], ["n=10", 45, "45"], ["n=20", 190, "190"], ["n=30", 435, "435"]], note: "Yönsüz ağda en fazla bağlantı: n(n-1)/2"},
+ ex: "20 düğümlü yönsüz ağda en fazla 20 × 19 / 2 = 190 bağlantı olabilir. Ağda 38 bağlantı varsa yoğunluk 38 / 190 = 0,2'dir. Aynı ağ yönlü olsaydı en fazla 380 bağlantı olurdu.",
+ c: ["10 düğümlü yönsüz bir ağda olabilecek en fazla bağlantı sayısı kaçtır?", ["45", "90", "100"], 0, "10 × 9 / 2 = 45."]},
+{h: "Yol, uzaklık, çap, yarıçap", t: "**Yürüyüş (walk)**: bağlantılar boyunca herhangi bir düğüm dizisi (düğüm ve bağlantılar tekrar edebilir). **İz (trail)**: bağlantıların tekrarlanmadığı yürüyüş. **Yol (path)**: **hiçbir düğümün tekrarlanmadığı** yürüyüş. **Döngü (cycle)**: başladığı düğümde biten yol.\n\n**Yol uzunluğu**: yoldaki bağlantı sayısı. İki düğüm arasındaki **en kısa yola (geodesic)** ait uzunluk, bu iki düğüm arasındaki **uzaklıktır (distance)**.\n\nBir düğümün **dışmerkezliği (eccentricity)**: o düğümden en uzak düğüme olan uzaklık. **Çap (diameter)**: ağdaki **en büyük** uzaklık (en büyük dışmerkezlik). **Yarıçap (radius)**: **en küçük** dışmerkezlik. Dışmerkezliği yarıçapa eşit olan düğümler ağın **merkezini** oluşturur. **Ortalama yol uzunluğu**: tüm düğüm çiftleri arasındaki uzaklıkların ortalaması.",
+ d: {type: "net", h: 26, r: 18, nodes: [{id: "A", x: 8, y: 13, l: "A", s: "e=4"}, {id: "B", x: 29, y: 13, l: "B", s: "e=3"}, {id: "C", x: 50, y: 13, l: "C", hl: 1, s: "e=2"}, {id: "D", x: 71, y: 13, l: "D", s: "e=3"}, {id: "E", x: 92, y: 13, l: "E", s: "e=4"}], edges: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "E"]], label: "Zincir ağ: çap 4, yarıçap 2, merkez C"},
+ tip: "Çap = en büyük dışmerkezlik, yarıçap = en küçük dışmerkezlik.",
+ c: ["Bir ağdaki herhangi iki düğüm arasındaki en kısa yolların en uzununa ne ad verilir?", ["Çap", "Yarıçap", "Yoğunluk"], 0, "Diameter, en büyük uzaklıktır."]},
+{h: "Bileşenler ve matris gösterimi", t: "Her düğümden diğer her düğüme bir yol varsa ağ **bağlantılıdır (connected)**. Bağlantılı değilse ağ birden çok **bileşene (component)** ayrılır: bileşen, kendi içinde bağlantılı olan ve dışarıyla hiç bağı olmayan en büyük alt ağdır. Büyük ağlarda düğümlerin çoğunu içeren bileşene **dev bileşen (giant component)** denir.\n\nYönlü ağlarda: **güçlü bağlantılı bileşen**: yönlere uyarak her düğümden her düğüme gidilebilir. **Zayıf bağlantılı bileşen**: yönler yok sayıldığında bağlantılıdır.\n\nKaldırıldığında ağı bileşenlere ayıran bağlantıya **köprü (bridge)**, düğüme **kesme noktası (cut point)** denir.\n\n**Gösterim**: **Komşuluk matrisi (adjacency matrix)**: n×n tablo; i ile j bağlıysa A(i,j) = 1, değilse 0. Yönsüz ağda **simetriktir**; köşegen (kendine bağlantı yoksa) 0'dır. **Bağlantı listesi (edge list)**: her satırda bir bağlantı (A B). Seyrek ağlarda liste bellek açısından daha verimlidir. Bağlantılara güç / sıklık değeri verilen ağlara **ağırlıklı ağ** denir.",
+ d: {type: "table", head: ["", "A", "B", "C", "D"], rows: [["A", "0", "1", "1", "0"], ["B", "1", "0", "1", "0"], ["C", "1", "1", "0", "1"], ["D", "0", "0", "1", "0"]]},
+ c: ["Yönsüz bir ağın komşuluk matrisi için aşağıdakilerden hangisi doğrudur?", ["Simetriktir", "Tüm elemanları 1'dir", "Köşegeni her zaman 1'dir"], 0, "A-B bağlantısı varsa B-A da vardır."]}
+],
+cards: [
+["Derece", "Düğüme doğrudan bağlı bağlantı (birinci derece komşu) sayısı."],
+["Σ derece", "Yönsüz ağda 2L; ortalama derece = 2L/n."],
+["İç / dış derece", "Gelen bağlantı (prestij, etki) / çıkan bağlantı (girişkenlik)."],
+["En fazla bağlantı", "Yönsüz n(n-1)/2, yönlü n(n-1)."],
+["Yoğunluk", "Var olan bağlantı / olası en fazla bağlantı (0-1)."],
+["Yol", "Hiçbir düğümün tekrarlanmadığı bağlantı dizisi."],
+["Uzaklık", "İki düğüm arasındaki en kısa yolun (geodesic) uzunluğu."],
+["Çap / yarıçap", "En büyük / en küçük dışmerkezlik."],
+["Bileşen", "Kendi içinde bağlantılı, dışarıyla bağı olmayan en büyük alt ağ."],
+["Köprü / kesme noktası", "Kaldırılınca ağı bölen bağlantı / düğüm."],
+["Komşuluk matrisi", "n×n, bağlıysa 1; yönsüz ağda simetrik."]
+],
+quiz: [
+["20 düğümlü yönsüz bir ağda en fazla kaç bağlantı olabilir?", ["190", "380", "400", "200", "20"], 0, "20 × 19 / 2 = 190."],
+["15 düğümlü yönlü bir ağda olabilecek en fazla bağlantı sayısı kaçtır?", ["210", "105", "225", "15", "30"], 0, "n(n-1) = 15 × 14 = 210."],
+["Bir ağda hiçbir düğümün tekrarlanmadığı bağlantı dizisine ne ad verilir?", ["Yol", "Yürüyüş", "Bileşen", "Derece", "Yoğunluk"], 0, "Path; yürüyüşte tekrar olabilir."],
+["Bir ağdaki düğümlerin dışmerkezlik değerlerinin en küçüğüne ne ad verilir?", ["Yarıçap", "Çap", "Ortalama yol uzunluğu", "Yoğunluk", "Derece"], 0, "Radius; en büyüğü çaptır."],
+["10 düğüm ve 9 bağlantıdan oluşan yönsüz bir ağın yoğunluğu nedir?", ["0,2", "0,9", "0,1", "0,45", "1"], 0, "9 / 45 = 0,2."],
+["Bir sosyal medya ağında bir hesabın takipçi sayısı hangi ölçüyle ifade edilir?", ["İç derece", "Dış derece", "Çap", "Yarıçap", "Yoğunluk"], 0, "Gelen bağlantılar iç derecedir; etkiyi gösterir."],
+["6 düğüm ve 8 bağlantıdan oluşan yönsüz bir ağda düğüm derecelerinin toplamı kaçtır?", ["16", "8", "14", "48", "12"], 0, "Σk = 2L = 16."],
+["Kendi içinde bağlantılı olup ağın geri kalanıyla hiçbir bağı olmayan en büyük alt ağa ne ad verilir?", ["Bileşen", "Köprü", "Klik", "Yol", "Merkez"], 0, "Component."],
+["Kaldırıldığında ağın bileşenlere ayrılmasına neden olan bağlantıya ne ad verilir?", ["Köprü", "Döngü", "Yarıçap", "Dev bileşen", "Klik"], 0, "Bridge; düğüm olanı kesme noktasıdır."]
+]
+},
+{
+title: "Ağların Türleri", freq: 2,
+hook: "Facebook arkadaşlığı karşılıklıdır, Instagram takibi değil. Bir film-oyuncu ağında iki farklı tür düğüm vardır. Ağın türünü doğru belirlemek, doğru analizin ilk adımıdır.",
+focus: ["Yönlü ve yönsüz ağlar; ağırlıklı ve ağırlıksız ağlar", "İki parçalı (bipartite) ağlar ve tek kipli izdüşüm", "Tam ağ, klik, ağaç ve yıldız ağ; düzenli (regular) ağ", "Rastgele ağlar: Erdős-Rényi modeli, Poisson derece dağılımı", "Küçük dünya ağları: Watts-Strogatz modeli, yüksek kümelenme + kısa yol", "Kümelenme katsayısı (yerel ve genel); güçlü ve zayıf bağlar (Granovetter)"],
+lessons: [
+{h: "Yönlü, ağırlıklı, iki parçalı", t: "**Yönsüz ağ**: ilişki karşılıklıdır (Facebook arkadaşlığı, ortak yazarlık). **Yönlü ağ**: ilişkinin bir yönü vardır; A→B, B→A'yı gerektirmez (Twitter/Instagram takibi, e-posta, web köprüleri, alıntılar).\n\n**Ağırlıksız (ikili) ağ**: bağlantı ya vardır ya yoktur. **Ağırlıklı ağ**: bağlantıların gücü, sıklığı ya da maliyeti bir sayıyla gösterilir (iki kişi arasındaki e-posta sayısı, iki şehir arası uçuş sayısı).\n\n**İki parçalı (bipartite) ağ**: Düğümler **iki ayrı türe** ayrılır ve bağlantılar **yalnızca farklı türler arasında** kurulur (oyuncu-film, öğrenci-ders, müşteri-ürün). Aynı türden iki düğüm doğrudan bağlanmaz. İki parçalı ağdan **tek kipli izdüşüm (projection)** alınarak örneğin aynı filmde oynamış oyuncular birbirine bağlanır.",
+ d: {type: "net", h: 34, r: 17, nodes: [{id: "o1", x: 12, y: 6, l: "Ali"}, {id: "o2", x: 12, y: 28, l: "Ece"}, {id: "o3", x: 50, y: 17, l: "Can"}, {id: "f1", x: 85, y: 6, l: "F1", hl: 1, s: ""}, {id: "f2", x: 85, y: 28, l: "F2", hl: 1}], edges: [["o1", "f1"], ["o2", "f1"], ["o2", "f2"], ["o3", "f1"], ["o3", "f2"]], label: "İki parçalı: oyuncular yalnızca filmlere bağlanır"},
+ c: ["Öğrenciler ile aldıkları derslerin oluşturduğu, bağlantıların yalnızca farklı türdeki düğümler arasında kurulduğu ağ türü hangisidir?", ["İki parçalı (bipartite) ağ", "Tam ağ", "Rastgele ağ"], 0, "İki tür düğüm, türler arası bağlantı."]},
+{h: "Özel yapılar: tam ağ, klik, ağaç, yıldız", t: "**Tam (complete) ağ**: Her düğüm diğer tüm düğümlere bağlıdır; yoğunluk 1'dir. **Klik (clique)**: Bir ağın içindeki **tam alt ağ**; içindeki herkesin herkesle bağlı olduğu en büyük grup (sıkı arkadaş grubu). En küçük anlamlı klik **üçgendir (triad)**.\n\n**Ağaç (tree)**: **Döngü içermeyen bağlantılı** ağ; n düğümlü bir ağaçta tam olarak **n-1** bağlantı vardır; her bağlantı bir köprüdür. **Yıldız ağ**: bir merkez düğüm diğer tüm düğümlere bağlı, diğerleri yalnızca merkeze bağlı. **Halka (ring)**: her düğüm iki komşusuna bağlı. **Düzenli (regular) ağ / kafes (lattice)**: tüm düğümlerin derecesi aynıdır.",
+ d: {type: "cols", cols: [{h: "Tam ağ", items: ["herkes herkesle", "yoğunluk = 1"]}, {h: "Ağaç", items: ["döngü yok", "n-1 bağlantı"]}, {h: "Yıldız", items: ["tek merkez", "merkez kesme noktası"]}, {h: "Düzenli", items: ["tüm dereceler eşit", "halka, kafes"]}]},
+ c: ["n düğümlü bağlantılı bir ağaç yapısında kaç bağlantı bulunur?", ["n-1", "n", "n(n-1)/2"], 0, "Ağaç döngüsüz ve bağlantılıdır: n-1 bağlantı."]},
+{h: "Kümelenme katsayısı", t: "Arkadaşlarının birbirleriyle de arkadaş olma eğilimine **geçişlilik (transitivity)**, bunun ölçüsüne **kümelenme katsayısı (clustering coefficient, CC)** denir.\n\n**Yerel kümelenme katsayısı**: Bir düğümün komşuları arasında var olan bağlantı sayısının, komşular arasında olabilecek en fazla bağlantı sayısına oranıdır. Derecesi k olan i düğümü için: **Cᵢ = 2Lᵢ / [k(k-1)]** (Lᵢ: komşular arasındaki bağlantı sayısı). 0 ile 1 arasındadır: 1 ise tüm komşular birbirine bağlıdır (klik), 0 ise hiçbiri bağlı değildir (yıldızın merkezi).\n\n**Ortalama / genel kümelenme katsayısı**: tüm düğümlerin yerel katsayılarının ortalaması veya ağdaki kapalı üçlülerin oranı. Sosyal ağlarda kümelenme rastgele ağlara göre **çok yüksektir**.",
+ d: {type: "net", h: 36, r: 17, nodes: [{id: "i", x: 50, y: 18, l: "i", hl: 1, s: "k = 4"}, {id: "a", x: 20, y: 4, l: "a"}, {id: "b", x: 80, y: 4, l: "b"}, {id: "c", x: 20, y: 32, l: "c"}, {id: "d", x: 80, y: 32, l: "d"}], edges: [["i", "a"], ["i", "b"], ["i", "c"], ["i", "d"], ["a", "b", "", 1], ["a", "c", "", 1]], label: "i'nin 4 komşusu arasında 2 bağlantı: C = 2·2 / (4·3) ≈ 0,33"},
+ ex: "Derecesi 5 olan bir düğümün komşuları arasında 4 bağlantı varsa: C = 2 × 4 / (5 × 4) = 8 / 20 = 0,4.",
+ c: ["Bir düğümün komşularının tamamı birbirine bağlıysa yerel kümelenme katsayısı kaçtır?", ["1", "0", "0,5"], 0, "Komşular arasında olası tüm bağlantılar vardır."]},
+{h: "Rastgele ağlar ve küçük dünya ağları", t: "**Rastgele ağ (Erdős-Rényi modeli, 1959)**: n düğüm arasındaki her bağlantı **p olasılığıyla** rastgele kurulur. Derece dağılımı **Poisson (çan biçimli)** dağılıma uyar: düğümlerin çoğu ortalama dereceye yakındır, çok yüksek dereceli düğüm (hub) neredeyse yoktur. Ortalama yol uzunluğu **kısadır**, ama kümelenme katsayısı **düşüktür** (yaklaşık p).\n\n**Düzenli kafes ağ**: kümelenme **yüksek**, ama yollar **uzundur**.\n\n**Küçük dünya ağı (Watts-Strogatz modeli, 1998)**: Düzenli bir halka ağdaki bağlantıların **küçük bir kısmı rastgele yeniden bağlanır**. Sonuçta hem **yüksek kümelenme** (komşular birbirini tanır) hem de **kısa ortalama yol** (birkaç uzun “kısayol” sayesinde) elde edilir. Gerçek sosyal ağlar bu iki özelliği birlikte taşır.\n\n**Granovetter'ın zayıf bağların gücü (1973)**: Yakın arkadaşlarımız (güçlü bağlar) genellikle aynı bilgiye sahiptir; yeni bilgi ve iş fırsatları çoğunlukla **tanıdıklar (zayıf bağlar)** üzerinden gelir, çünkü zayıf bağlar farklı grupları birbirine bağlayan **köprülerdir**.",
+ d: {type: "table", head: ["Model", "Kümelenme", "Ortalama yol"], rows: [["Düzenli kafes", "yüksek", "uzun"], ["Rastgele (Erdős-Rényi)", "düşük", "kısa"], ["Küçük dünya (Watts-Strogatz)", "yüksek", "kısa"]]},
+ tip: "Küçük dünya = yüksek kümelenme + kısa ortalama yol.",
+ c: ["Yüksek kümelenme katsayısı ile kısa ortalama yol uzunluğunu bir arada taşıyan ağ modeli hangisidir?", ["Küçük dünya (Watts-Strogatz)", "Rastgele (Erdős-Rényi)", "Düzenli kafes"], 0, "Rastgele kısayollar yolu kısaltır, kümelenme korunur."]}
+],
+cards: [
+["Yönsüz / yönlü ağ", "Karşılıklı ilişki / yönü olan ilişki (takip, e-posta)."],
+["Ağırlıklı ağ", "Bağlantı gücü sayıyla gösterilir."],
+["İki parçalı ağ", "İki tür düğüm; bağlantı yalnızca türler arasında."],
+["Klik", "İçindeki herkesin herkesle bağlı olduğu tam alt ağ."],
+["Ağaç", "Döngüsüz bağlantılı ağ; n-1 bağlantı."],
+["Kümelenme katsayısı", "Cᵢ = 2Lᵢ / [k(k-1)]; komşuların birbirine bağlılığı."],
+["Erdős-Rényi", "Rastgele ağ; Poisson derece dağılımı, düşük kümelenme."],
+["Watts-Strogatz", "Küçük dünya: yüksek kümelenme + kısa yol (1998)."],
+["Zayıf bağların gücü", "Granovetter 1973: yeni bilgi tanıdıklar (köprüler) üzerinden gelir."],
+["Düzenli ağ", "Tüm düğümlerin derecesi eşit (halka, kafes)."]
+],
+quiz: [
+["Twitter'da takip ilişkisiyle oluşan ağ hangi türdedir?", ["Yönlü", "Yönsüz", "İki parçalı", "Tam", "Ağaç"], 0, "Takip karşılıklı olmak zorunda değildir."],
+["Derecesi 4 olan bir düğümün komşuları arasında 3 bağlantı varsa yerel kümelenme katsayısı kaçtır?", ["0,5", "0,75", "0,25", "1", "0,33"], 0, "2·3 / (4·3) = 6/12 = 0,5."],
+["Erdős-Rényi rastgele ağlarında derece dağılımı hangi dağılıma uyar?", ["Poisson", "Kuvvet yasası", "Düzgün (uniform)", "İki tepeli", "Pareto"], 0, "Rastgele ağlar çan biçimli Poisson dağılımı gösterir."],
+["Bir ağın içindeki, tüm üyelerin birbiriyle bağlantılı olduğu tam alt ağa ne ad verilir?", ["Klik", "Bileşen", "Köprü", "Yıldız", "Ağaç"], 0, "Clique."],
+["Granovetter'ın “zayıf bağların gücü” kuramına göre yeni iş fırsatları çoğunlukla kimlerden gelir?", ["Uzak tanıdıklardan", "Aile üyelerinden", "En yakın arkadaşlardan", "Yalnızca iş arkadaşlarından", "Hiç tanınmayan kişilerden"], 0, "Zayıf bağlar farklı grupları birleştiren köprülerdir."],
+["Döngü içermeyen ve bağlantılı olan ağ yapısına ne ad verilir?", ["Ağaç", "Klik", "Halka", "Tam ağ", "Kafes"], 0, "Tree."],
+["Yıldız ağın merkezindeki düğümün kümelenme katsayısı kaçtır (uç düğümler birbirine bağlı değilken)?", ["0", "1", "0,5", "Derecesine eşit", "n-1"], 0, "Komşuları arasında hiç bağlantı yoktur."],
+["Watts-Strogatz modelinde küçük dünya ağı nasıl elde edilir?", ["Düzenli halka ağdaki bağlantıların bir kısmının rastgele yeniden bağlanmasıyla", "Tüm düğümleri birbirine bağlayarak", "Yeni düğümleri yüksek dereceli düğümlere bağlayarak", "Bağlantıları tamamen kaldırarak", "İki parçalı ağdan izdüşüm alarak"], 0, "Az sayıda kısayol ortalama yolu kısaltır."]
+]
+},
+{
+title: "Ölçekten Bağımsızlık ve Kuvvet Yasası", freq: 3,
+hook: "Milyonlarca web sitesinin çoğunun birkaç bağlantısı var; ama Google ya da Wikipedia milyonlarca bağlantıya sahip. Bu dengesizlik rastlantı değil, bir yasaya uyuyor.",
+focus: ["Derece dağılımı kavramı", "Kuvvet yasası (power law): P(k) ~ k^(-γ); γ genellikle 2-3 arası", "Ölçekten bağımsız (scale-free) ağlar ve hub'lar", "Barabási-Albert modeli: büyüme ve tercihli bağlanma (zengin daha zengin olur)", "Poisson ile kuvvet yasası dağılımlarının karşılaştırması; log-log grafikte doğru", "Dayanıklılık: rastgele arızalara dirençli, hedefli saldırılara kırılgan; 80/20 kuralı"],
+lessons: [
+{h: "Derece dağılımı", t: "**Derece dağılımı P(k)**, ağdaki rastgele seçilen bir düğümün derecesinin k olma olasılığıdır; yani derecesi k olan düğümlerin oranı. Ağın yapısını özetleyen en önemli göstergelerden biridir.\n\n**Rastgele ağlarda** dağılım **Poisson** biçimindedir: düğümlerin çoğu ortalama dereceye yakındır; çok az bağlantılı ve çok fazla bağlantılı düğüm neredeyse yoktur. Ortalama, ağı iyi temsil eder; ağın bir **ölçeği (tipik değeri)** vardır. İnsan boyu da böyledir: 5 metrelik insan yoktur.\n\nGerçek ağların çoğunda (web, internet, alıntı ağları, sosyal medya, protein ağları) ise dağılım **kuvvet yasasına** uyar: Düğümlerin **büyük çoğunluğunun derecesi düşüktür**, ama **az sayıda düğüm çok yüksek dereceye** sahiptir. Bu çok bağlantılı düğümlere **merkez / göbek (hub)** denir.",
+ d: {type: "plot", x: [0, 10], y: [0, 1], sx: 2, sy: 0.2, fns: [{f: "Math.exp(-0.5*Math.pow(x-4,2))*0.8", l: "Poisson (çan)", c: "var(--sky)", at: 4, dy: -10}, {f: "Math.min(1,0.55/Math.pow(x,1.6))", a: 0.6, l: "kuvvet yasası", c: "var(--pink)", at: 7, dy: -14}], xl: "derece k", yl: "P(k)"},
+ c: ["Rastgele ağlarda derece dağılımı hangi biçimdedir?", ["Poisson (çan biçimli)", "Kuvvet yasası", "Düzgün (eşit)"], 0, "Çoğu düğüm ortalamaya yakın dereceye sahiptir."]},
+{h: "Kuvvet yasası", t: "**Kuvvet yasası (power law)**: P(k) ~ k^(-γ). Derece arttıkça o dereceye sahip düğüm oranı **kuvvet fonksiyonu** biçiminde azalır. **γ (derece üssü)** gerçek ağlarda genellikle **2 ile 3** arasındadır.\n\nBu dağılımın **uzun / kalın bir kuyruğu** vardır: Poisson'da çok yüksek dereceler pratikte olanaksızken kuvvet yasasında az da olsa görülür (hub'lar).\n\n**Log-log grafik**: Her iki eksen logaritmik çizildiğinde kuvvet yasası **düz bir doğru** olarak görünür; doğrunun eğimi **-γ**'dır. Bir ağın kuvvet yasasına uyup uymadığı genellikle bu yolla anlaşılır.\n\nKuvvet yasası **80/20 (Pareto) kuralıyla** da ilişkilidir: Bağlantıların büyük kısmı düğümlerin küçük bir kısmında toplanır (web bağlantılarının çoğu sitelerin küçük bir bölümüne gider). Servet dağılımı, şehir nüfusları ve kelime sıklıkları (Zipf yasası) da benzer dağılım gösterir.",
+ d: {type: "plot", x: [0, 4], y: [0, 4], sx: 1, sy: 1, fns: [{f: "4-0.9*x", l: "eğim = −γ", c: "var(--pink)", at: 2.2, dy: -12}], xl: "log k", yl: "log P(k)"},
+ tip: "Kuvvet yasası log-log grafikte düz doğru; eğimi −γ; γ genelde 2-3.",
+ c: ["Kuvvet yasasına uyan bir derece dağılımı log-log grafikte nasıl görünür?", ["Azalan düz bir doğru", "Çan eğrisi", "Yatay bir doğru"], 0, "Eğimi derece üssü γ'nın negatifidir."]},
+{h: "Ölçekten bağımsız ağlar ve Barabási-Albert", t: "Derece dağılımı kuvvet yasasına uyan ağlara **ölçekten bağımsız (scale-free) ağ** denir. “Ölçekten bağımsız” denmesinin nedeni, ağda **tipik bir derecenin (ölçeğin) olmamasıdır**: ortalama derece ağı temsil etmez, çünkü dereceler birkaç bağlantıdan milyonlara kadar çok geniş bir aralığa yayılır.\n\n**Albert-László Barabási ve Réka Albert (1999)** bu ağların nasıl oluştuğunu iki mekanizmayla açıkladı:\n\n**1. Büyüme (growth)**: Ağ sabit değildir; zamanla **yeni düğümler eklenir** (yeni web sayfaları, yeni üyeler).\n\n**2. Tercihli bağlanma (preferential attachment)**: Yeni düğüm, **zaten çok bağlantısı olan** düğümlere bağlanmayı **tercih eder**; bağlanma olasılığı düğümün derecesiyle orantılıdır. Buna **“zengin daha zengin olur” (rich get richer)** ya da **Matthew etkisi** denir.\n\nİkisinden biri eksikse kuvvet yasası oluşmaz. Ayrıca bir düğümün bağlantı çekme yeteneği olan **uygunluk (fitness)** kavramı, sonradan gelen bir düğümün (Google gibi) eskileri geçebilmesini açıklar.",
+ d: {type: "flow", items: ["yeni düğüm gelir (büyüme)", "bağlanacağı düğümü seçer", "derecesi yüksek olanı tercih eder", "hub daha da büyür", "kuvvet yasası oluşur"]},
+ c: ["Barabási-Albert modelinde ölçekten bağımsız ağların oluşmasını sağlayan iki mekanizma hangileridir?", ["Büyüme ve tercihli bağlanma", "Rastgele bağlanma ve küçülme", "Yeniden bağlanma ve kümelenme"], 0, "Yeni düğümler çok bağlantılı düğümlere bağlanmayı tercih eder."]},
+{h: "Dayanıklılık: Aşil topuğu", t: "Ölçekten bağımsız ağların dayanıklılığı iki yönlüdür:\n\n**Rastgele arızalara karşı dayanıklıdır**: Rastgele bir düğüm çöktüğünde bu büyük olasılıkla **düşük dereceli** bir düğümdür (çünkü sayıca çoğunluktadırlar); ağın bütünlüğü bozulmaz. İnternette her gün binlerce router arızalanır ama internet çalışmaya devam eder.\n\n**Hedefli saldırılara karşı kırılgandır**: Saldırgan **hub'ları** bilerek hedef alırsa birkaç hub'ın kaldırılması ağı hızla parçalara böler. Bu, ölçekten bağımsız ağların **Aşil topuğudur**.\n\nUygulamalar: **Salgınlar**: Hub'lar (çok temaslı kişiler, havalimanları) hastalığı çok hızlı yayar; **aşılamada hub'lara öncelik** vermek rastgele aşılamadan çok daha etkilidir. **Pazarlama**: Ürünü hub'lara (etkileyicilere) tanıtmak yayılımı hızlandırır. **Altyapı**: Hub'ların korunması kritik önemdedir.",
+ d: {type: "cols", cols: [{h: "Rastgele arıza", items: ["çoğunlukla küçük düğüm gider", "ağ ayakta kalır", "dayanıklı"]}, {h: "Hedefli saldırı", items: ["hub'lar kaldırılır", "ağ hızla parçalanır", "kırılgan"]}], sep: "vs"},
+ tip: "Ölçekten bağımsız ağ: rastgele arızaya dayanıklı, hub'lara yönelik saldırıya kırılgan.",
+ c: ["Ölçekten bağımsız bir ağı en hızlı parçalayacak strateji hangisidir?", ["En yüksek dereceli düğümleri (hub) kaldırmak", "Rastgele düğümleri kaldırmak", "En düşük dereceli düğümleri kaldırmak"], 0, "Hub'lar ağın Aşil topuğudur."]}
+],
+cards: [
+["Derece dağılımı P(k)", "Derecesi k olan düğümlerin oranı."],
+["Kuvvet yasası", "P(k) ~ k^(−γ); γ genellikle 2-3."],
+["Log-log grafik", "Kuvvet yasası düz doğru; eğim −γ."],
+["Hub", "Çok yüksek dereceli az sayıdaki düğüm."],
+["Ölçekten bağımsız ağ", "Derece dağılımı kuvvet yasasına uyan; tipik derecesi olmayan ağ."],
+["Barabási-Albert (1999)", "Büyüme + tercihli bağlanma."],
+["Tercihli bağlanma", "Yeni düğüm çok bağlantılı düğümü seçer: zengin daha zengin."],
+["Uygunluk (fitness)", "Geç gelen düğümün de hub olabilmesini açıklar."],
+["Dayanıklılık", "Rastgele arızaya dirençli, hub saldırısına kırılgan."],
+["80/20 kuralı", "Bağlantıların çoğu düğümlerin küçük bir kısmında toplanır."]
+],
+quiz: [
+["Derece dağılımı kuvvet yasasına uyan ağlara ne ad verilir?", ["Ölçekten bağımsız ağ", "Rastgele ağ", "Düzenli ağ", "Tam ağ", "İki parçalı ağ"], 0, "Scale-free network."],
+["Ölçekten bağımsız ağlarda yeni düğümlerin çok bağlantılı düğümlere bağlanma eğilimine ne ad verilir?", ["Tercihli bağlanma", "Rastgele bağlanma", "Geçişlilik", "Kümelenme", "Yeniden bağlanma"], 0, "Preferential attachment."],
+["Gerçek ağlarda kuvvet yasası üssü γ genellikle hangi aralıktadır?", ["2 ile 3", "0 ile 1", "5 ile 10", "10 ile 20", "-1 ile 0"], 0, "Çoğu gerçek ağda 2 < γ < 3."],
+["Ölçekten bağımsız ağlar için aşağıdakilerden hangisi doğrudur?", ["Rastgele arızalara dayanıklı, hedefli saldırılara kırılgandır", "Hedefli saldırılara dayanıklı, rastgele arızalara kırılgandır", "Her türlü saldırıya eşit derecede dayanıklıdır", "Hub içermez", "Derece dağılımı Poisson'dur"], 0, "Hub'lar Aşil topuğudur."],
+["“Zengin daha zengin olur” ilkesi hangi ağ modeliyle ilişkilidir?", ["Barabási-Albert", "Erdős-Rényi", "Watts-Strogatz", "Euler", "Moreno"], 0, "Tercihli bağlanma Matthew etkisidir."],
+["Bir salgında aşılama kaynakları sınırlıysa ölçekten bağımsız ağ yapısına göre en etkili strateji hangisidir?", ["Çok temaslı kişilere (hub) öncelik vermek", "Rastgele kişileri aşılamak", "En az temaslı kişileri aşılamak", "Yalnızca çocukları aşılamak", "Hiç aşılamamak"], 0, "Hub'lar yayılımı hızlandıran düğümlerdir."],
+["Kuvvet yasası dağılımı her iki ekseni logaritmik grafikte nasıl görünür?", ["Düz bir doğru", "Çan eğrisi", "Sinüs dalgası", "Yatay doğru", "Daire"], 0, "Eğimi −γ olan doğru."],
+["Barabási-Albert modeline göre kuvvet yasası oluşması için tercihli bağlanmanın yanında gereken diğer mekanizma hangisidir?", ["Büyüme", "Küçülme", "Rastgele yeniden bağlanma", "Kümelenme", "Simetri"], 0, "Ağa sürekli yeni düğümler eklenmelidir."]
+]
+},
+{
+title: "Ağlarda Toplulukların Belirlenmesi", freq: 2,
+hook: "Sınıfının arkadaşlık ağını çizsen kendiliğinden kümeler görürsün: futbolcular, kitap kulübü, aynı yurttakiler. Algoritmalar bu kümeleri milyonlarca kişilik ağlarda da bulabilir.",
+focus: ["Topluluk (community) kavramı: içeride yoğun, dışarıya seyrek bağlantı", "Topluluk tanımları: klik, n-klik, k-çekirdek; güçlü ve zayıf topluluk", "Yapısal bütünlük (structural cohesion)", "Hiyerarşik kümeleme: birleştirici (aglomeratif) ve bölücü yöntemler; dendrogram", "Bağlantı türleri: tek (single), tam (complete), ortalama (average) bağlantı", "Girvan-Newman algoritması (arasındalık) ve modülerlik (Q); Louvain yöntemi"],
+lessons: [
+{h: "Topluluk nedir?", t: "**Topluluk (community, küme, modül)**, düğümlerin **kendi aralarında yoğun**, topluluk **dışındaki düğümlerle seyrek** bağlantılı olduğu alt gruptur. Temel koşul: **topluluk içi bağlantı yoğunluğu, topluluklar arası (kümeler arası) bağlantı yoğunluğundan yüksek** olmalıdır.\n\nTopluluk tanımları: **Klik**: her üyenin diğer her üyeyle bağlı olduğu tam alt ağ (en katı tanım). **n-klik**: üyeler arasındaki uzaklığın en fazla n olduğu grup. **k-çekirdek (k-core)**: her üyenin grup içinde **en az k** bağlantısı olan en büyük alt ağ. **Güçlü topluluk**: her düğümün topluluk içindeki bağlantı sayısı dışındakinden fazladır. **Zayıf topluluk**: topluluğun toplam iç derecesi toplam dış derecesinden fazladır.\n\n**Yapısal bütünlük (structural cohesion)**: Bir grubu bağlantısız hâle getirmek için çıkarılması gereken **en az düğüm sayısıdır**; ne kadar büyükse grup o kadar sağlamdır.\n\n**Kümeler arası yoğunluk**: İki topluluk arasındaki gerçek bağlantı sayısının, aralarında olabilecek en fazla bağlantıya (n₁ × n₂) oranıdır.",
+ d: {type: "net", h: 40, r: 15, nodes: [{id: "a", x: 8, y: 8, l: "a"}, {id: "b", x: 8, y: 32, l: "b"}, {id: "c", x: 28, y: 20, l: "c"}, {id: "d", x: 72, y: 20, l: "d", hl: 1}, {id: "e", x: 92, y: 8, l: "e", hl: 1}, {id: "f", x: 92, y: 32, l: "f", hl: 1}], edges: [["a", "b"], ["a", "c"], ["b", "c"], ["d", "e"], ["d", "f"], ["e", "f"], ["c", "d", "", 1]], label: "İki topluluk: içeride yoğun, aralarında tek köprü (c-d)"},
+ ex: "3 ve 4 düğümlü iki topluluk arasında 2 bağlantı varsa kümeler arası yoğunluk 2 / (3 × 4) = 2/12 ≈ 0,17'dir.",
+ c: ["Bir topluluğun varlığı için temel koşul nedir?", ["Topluluk içi bağlantı yoğunluğunun topluluklar arası yoğunluktan yüksek olması", "Tüm düğümlerin derecesinin eşit olması", "Topluluğun en az 100 düğüm içermesi"], 0, "İçeride yoğun, dışarıya seyrek."]},
+{h: "Hiyerarşik kümeleme", t: "**Hiyerarşik kümeleme**, düğümler arasındaki **benzerlik ya da uzaklığa** göre iç içe kümeler oluşturur. Sonuç, ağaç biçimli bir **dendrogram** ile gösterilir; dendrogram istenen düzeyde kesilerek topluluk sayısı belirlenir.\n\n**Birleştirici (aglomeratif, aşağıdan yukarı)**: Başlangıçta her düğüm ayrı bir kümedir; her adımda **en benzer (en yakın) iki küme birleştirilir**; sonunda tek küme kalır. **Bölücü (divisive, yukarıdan aşağı)**: Tüm ağ tek küme olarak başlar, adım adım bölünür (Girvan-Newman bu türdendir).\n\nİki kümenin birbirine uzaklığı farklı biçimlerde hesaplanır: **Tek bağlantı (single linkage)**: iki kümenin **en yakın** üyeleri arasındaki uzaklık (en küçük uzaklık). **Tam bağlantı (complete linkage)**: iki kümenin **en uzak** üyeleri arasındaki uzaklık (en büyük uzaklık). **Ortalama bağlantı (average linkage)**: tüm üye çiftleri arasındaki uzaklıkların **ortalaması**.",
+ d: {type: "tree", root: "tek küme (tümü)", kids: ["{a, b, c}", "{d, e, f}", "her düğüm ayrı küme (başlangıç)"]},
+ tip: "Single = en yakın (minimum), complete = en uzak (maksimum), average = ortalama.",
+ c: ["Hiyerarşik kümelemede iki küme arasındaki uzaklığın, kümelerin en uzak üyeleri arasındaki uzaklık olarak alındığı yöntem hangisidir?", ["Tam bağlantı (complete linkage)", "Tek bağlantı (single linkage)", "Ortalama bağlantı"], 0, "Complete linkage en büyük uzaklığı kullanır."]},
+{h: "Girvan-Newman ve modülerlik", t: "**Girvan-Newman algoritması (2002)** bölücü bir yöntemdir. Fikri: Topluluklar arasındaki az sayıdaki bağlantı, topluluklar arasında giden **en kısa yolların çoğunu** taşır; bu bağlantıların **arasındalık (betweenness) değeri yüksektir**.\n\nAdımlar: (1) Tüm bağlantıların **bağlantı arasındalığını** hesapla. (2) **En yüksek arasındalığa sahip bağlantıyı kaldır.** (3) Kalan ağda arasındalıkları **yeniden hesapla**. (4) Bağlantı kalmayana dek 2-3'ü tekrarla. Ağ adım adım bileşenlere ayrılır ve bir dendrogram oluşur.\n\nHangi bölünmenin en iyi olduğuna **modülerlik (modularity, Q)** ile karar verilir: Topluluk içi bağlantıların oranının, aynı derecelere sahip **rastgele bir ağda beklenen** orandan ne kadar fazla olduğunu ölçer. Q yaklaşık **-0,5 ile 1** arasında değişir; **0,3'ün üzeri** belirgin bir topluluk yapısına işaret eder. Büyük ağlarda modülerliği hızla en büyükleyen **Louvain** yöntemi yaygındır. NodeXL'de **Clauset-Newman-Moore**, **Wakita-Tsurumi** ve **Girvan-Newman** seçenekleri bulunur.",
+ d: {type: "flow", items: ["bağlantı arasındalıklarını hesapla", "en yüksek olanı kaldır", "yeniden hesapla", "tekrarla", "modülerliği en yüksek bölünmeyi seç"]},
+ c: ["Girvan-Newman algoritmasında her adımda hangi bağlantı kaldırılır?", ["Arasındalık değeri en yüksek bağlantı", "Ağırlığı en düşük bağlantı", "Rastgele seçilen bağlantı"], 0, "Topluluklar arası köprüler yüksek arasındalığa sahiptir."]},
+{h: "Topluluk analizinin kullanımı", t: "Topluluk bulmanın uygulamaları: **Sosyal medyada** aynı ilgi alanına sahip kullanıcı gruplarının ve **yankı odalarının** (birbirini doğrulayan kapalı gruplar) belirlenmesi; **pazarlamada** müşteri bölümlerinin ağ üzerinden bulunması ve **öneri sistemleri**; **örgütlerde** resmî şemadan farklı gerçek çalışma gruplarının ve grupları birbirine bağlayan **sınır aşan kişilerin (boundary spanner)** ortaya çıkarılması; **biyolojide** aynı işlevi gören protein modüllerinin bulunması; **siyaset bilimi**nde milletvekillerinin oy verme kümeleri.\n\nDikkat edilmesi gerekenler: Farklı algoritmalar **farklı sonuçlar** verebilir; topluluklar **örtüşebilir** (bir kişi hem aile hem iş grubunda); sonuçlar alan bilgisiyle yorumlanmalıdır.",
+ d: {type: "hub", c: "Topluluk analizi", items: ["sosyal medya: ilgi grupları", "pazarlama: segmentler", "örgüt: gizli gruplar", "biyoloji: protein modülleri"]},
+ c: ["Bir örgütte farklı grupları birbirine bağlayan ve bilgi akışında köprü görevi gören kişilere ne ad verilir?", ["Sınır aşan kişi (boundary spanner)", "Yalıtılmış düğüm", "Klik üyesi"], 0, "Bu kişiler genellikle yüksek arasındalığa sahiptir."]}
+],
+cards: [
+["Topluluk", "İçeride yoğun, dışarıya seyrek bağlantılı alt grup."],
+["k-çekirdek", "Her üyenin grup içinde en az k bağlantısı olan alt ağ."],
+["Yapısal bütünlük", "Grubu bölmek için çıkarılması gereken en az düğüm sayısı."],
+["Kümeler arası yoğunluk", "Gerçek ara bağlantı / (n₁ × n₂)."],
+["Dendrogram", "Hiyerarşik kümelemenin ağaç gösterimi."],
+["Birleştirici / bölücü", "Aşağıdan yukarı birleştirir / yukarıdan aşağı böler."],
+["Single / complete linkage", "En yakın üyeler / en uzak üyeler arası uzaklık."],
+["Girvan-Newman", "En yüksek arasındalıklı bağlantıyı tekrar tekrar kaldırır."],
+["Modülerlik (Q)", "Topluluk içi bağlantının rastgele beklenenden fazlalığı; 0,3 üstü belirgin."],
+["Louvain", "Modülerliği hızla en büyükleyen topluluk bulma yöntemi."]
+],
+quiz: [
+["Hiyerarşik kümelemede iki küme arasındaki uzaklığın en yakın üyeler arasındaki uzaklık olarak alındığı yöntem hangisidir?", ["Tek bağlantı (single linkage)", "Tam bağlantı", "Ortalama bağlantı", "Ward yöntemi", "Modülerlik"], 0, "Single linkage en küçük uzaklığı kullanır."],
+["Hiyerarşik kümeleme sonuçlarını gösteren ağaç biçimli diyagrama ne ad verilir?", ["Dendrogram", "Sosyogram", "Histogram", "Saçılım grafiği", "Gantt şeması"], 0, "Dendrogram kesilerek küme sayısı belirlenir."],
+["Bir topluluk bölünmesinin kalitesini rastgele ağla karşılaştırarak ölçen değer hangisidir?", ["Modülerlik", "Yoğunluk", "Çap", "Derece", "Yarıçap"], 0, "Modularity Q."],
+["Girvan-Newman algoritması hangi ölçüye dayanır?", ["Bağlantı arasındalığı", "Yakınlık merkezîliği", "Kümelenme katsayısı", "İç derece", "Özvektör"], 0, "En yüksek arasındalıklı bağlantılar kaldırılır."],
+["Her düğümün ayrı küme olarak başladığı ve en benzer kümelerin adım adım birleştirildiği yöntem hangisidir?", ["Birleştirici (aglomeratif) kümeleme", "Bölücü kümeleme", "Girvan-Newman", "k-çekirdek", "Rastgele yürüyüş"], 0, "Aşağıdan yukarı yaklaşımdır."],
+["4 ve 5 düğümden oluşan iki topluluk arasında 4 bağlantı varsa kümeler arası yoğunluk kaçtır?", ["0,2", "0,4", "0,8", "0,1", "1"], 0, "4 / (4 × 5) = 0,2."],
+["Bir grubun bağlantısız hâle gelmesi için çıkarılması gereken en az düğüm sayısını ifade eden kavram hangisidir?", ["Yapısal bütünlük", "Yoğunluk", "Kümelenme katsayısı", "Modülerlik", "Dışmerkezlik"], 0, "Structural cohesion."],
+["Grup içindeki her düğümün en az k bağlantıya sahip olduğu en büyük alt ağa ne ad verilir?", ["k-çekirdek", "Klik", "n-klik", "Köprü", "Yıldız"], 0, "k-core."]
+]
+},
+{
+title: "Merkezîlik Ölçüleri", freq: 2,
+hook: "Bir şirkette en önemli kişi kim? En çok tanıdığı olan mı, herkese en hızlı ulaşabilen mi, yoksa bilginin geçmek zorunda olduğu köprüdeki sessiz çalışan mı? Her soru farklı bir merkezîlik ölçüsüne karşılık gelir.",
+focus: ["Merkezîlik kavramı: ağdaki önemli / etkili düğümleri belirlemek", "Derece merkezîliği; yönlü ağda iç derece (prestij) ve dış derece", "Yakınlık (closeness) merkezîliği: diğer düğümlere ortalama uzaklığın tersi", "Arasındalık (betweenness) merkezîliği: en kısa yollarda aracı olma", "Özvektör (eigenvector) merkezîliği ve PageRank", "Normalleştirme ve ağ merkezileşmesi (centralization)"],
+lessons: [
+{h: "Derece merkezîliği", t: "**Merkezîlik (centrality)**, bir düğümün ağdaki **önemini, etkisini ya da stratejik konumunu** ölçer. Tek bir doğru ölçü yoktur; “önemli” sözcüğünün anlamına göre farklı ölçüler kullanılır.\n\n**Derece merkezîliği (degree centrality)**: En basit ölçüdür; düğümün **doğrudan bağlantı sayısıdır**. Çok bağlantılı düğüm daha **popüler / aktif** sayılır ve bilgiye doğrudan erişimi fazladır. Farklı büyüklükteki ağları karşılaştırmak için **n-1'e bölünerek normalleştirilir** (0-1 arası).\n\nYönlü ağlarda **iç derece merkezîliği** **prestij, popülerlik ve etki** göstergesidir (çok kişinin danıştığı kişi, çok alıntılanan makale). **Dış derece merkezîliği** girişkenlik / etkinlik göstergesidir.\n\nSınırlılığı: Yalnızca **yerel** bilgiye (birinci dereceden komşulara) bakar; düğümün ağın bütünündeki konumunu yansıtmaz.",
+ d: {type: "net", h: 36, r: 16, nodes: [{id: "A", x: 50, y: 18, l: "A", hl: 1, s: "derece 4"}, {id: "B", x: 22, y: 4, l: "B"}, {id: "C", x: 78, y: 4, l: "C"}, {id: "D", x: 22, y: 32, l: "D"}, {id: "E", x: 78, y: 32, l: "E"}, {id: "F", x: 96, y: 18, l: "F"}], edges: [["A", "B"], ["A", "C"], ["A", "D"], ["A", "E"], ["C", "F"]], label: "A: normalleştirilmiş derece = 4 / 5 = 0,8"},
+ c: ["Yönlü bir danışma ağında bir kişinin çok sayıda kişi tarafından danışılması hangi ölçüyle ifade edilir ve neyi gösterir?", ["İç derece; prestij / etki", "Dış derece; girişkenlik", "Yakınlık; hız"], 0, "Gelen bağlantılar prestijin göstergesidir."]},
+{h: "Yakınlık merkezîliği", t: "**Yakınlık merkezîliği (closeness centrality)**, bir düğümün **ağdaki tüm diğer düğümlere ne kadar yakın** olduğunu ölçer. Düğümden diğer tüm düğümlere olan **en kısa yol uzunluklarının toplamının tersidir**:\n\n**C(i) = 1 / Σ d(i, j)**; normalleştirilmiş hâli **(n-1) / Σ d(i, j)**.\n\nUzaklıklar toplamı ne kadar küçükse yakınlık o kadar büyüktür. Yakınlığı yüksek düğüm bilgiyi ağın tamamına **en hızlı yayabilen** ya da her yerdeki bilgiye en çabuk ulaşabilen düğümdür; **bağımsızlık ve verimlilik** göstergesidir.\n\nBağlantısız ağlarda bazı uzaklıklar sonsuz olduğundan klasik yakınlık hesaplanamaz; bu durumda uzaklıkların **terslerinin toplamı (harmonik merkezîlik)** kullanılır.",
+ d: {type: "net", h: 26, r: 18, nodes: [{id: "A", x: 10, y: 13, l: "A", s: "Σd=6"}, {id: "B", x: 36, y: 13, l: "B", s: "Σd=4"}, {id: "C", x: 62, y: 13, l: "C", hl: 1, s: "Σd=4"}, {id: "D", x: 88, y: 13, l: "D", s: "Σd=6"}], edges: [["A", "B"], ["B", "C"], ["C", "D"]], label: "B ve C: yakınlık = 3/4 = 0,75; A ve D: 3/6 = 0,5"},
+ ex: "Zincir A-B-C-D'de B'nin uzaklıkları: A'ya 1, C'ye 1, D'ye 2; toplam 4. Normalleştirilmiş yakınlık (4-1)/4 = 0,75.",
+ c: ["Bir düğümden diğer tüm düğümlere olan en kısa yol uzunlukları toplamının tersiyle hesaplanan merkezîlik ölçüsü hangisidir?", ["Yakınlık merkezîliği", "Arasındalık merkezîliği", "Derece merkezîliği"], 0, "Closeness = 1 / Σd."]},
+{h: "Arasındalık merkezîliği", t: "**Arasındalık merkezîliği (betweenness centrality)**, bir düğümün diğer düğüm çiftleri arasındaki **en kısa yollar üzerinde ne sıklıkla bulunduğunu** ölçer. Linton **Freeman** (1977) tarafından tanımlandı:\n\n**B(i) = Σ [g_jk(i) / g_jk]**: j ile k arasındaki en kısa yolların (g_jk) kaçının i'den geçtiğinin (g_jk(i)) tüm çiftler için toplamı.\n\nArasındalığı yüksek düğüm bir **köprü / aracı (broker) / bekçi (gatekeeper)** konumundadır: Farklı gruplar arasındaki **bilgi akışını denetleyebilir**, filtreleyebilir ya da engelleyebilir. Bu düğüm kaldırılırsa gruplar arası iletişim kopabilir. Derecesi düşük olsa bile arasındalığı çok yüksek olabilir (iki grubu bağlayan tek kişi). **Burt'ün yapısal boşluklar** kuramı, bu konumdaki kişilerin bilgi ve fırsat avantajı elde ettiğini söyler.\n\nBağlantılar için de hesaplanır (**bağlantı arasındalığı**); Girvan-Newman algoritması bunu kullanır.",
+ d: {type: "net", h: 34, r: 15, nodes: [{id: "a", x: 8, y: 6, l: "a"}, {id: "b", x: 8, y: 28, l: "b"}, {id: "c", x: 28, y: 17, l: "c"}, {id: "X", x: 50, y: 17, l: "X", hl: 1, s: "aracı"}, {id: "d", x: 72, y: 17, l: "d"}, {id: "e", x: 92, y: 6, l: "e"}, {id: "f", x: 92, y: 28, l: "f"}], edges: [["a", "b"], ["a", "c"], ["b", "c"], ["c", "X", "", 1], ["X", "d", "", 1], ["d", "e"], ["d", "f"], ["e", "f"]], label: "X'in derecesi yalnızca 2, ama iki grup arasındaki tüm yollar ondan geçer"},
+ tip: "Köprü, aracı, bekçi, bilgi akışını denetleme = arasındalık.",
+ c: ["İki grup arasındaki bilgi akışını denetleyebilen aracı (broker) konumdaki düğümü belirlemek için en uygun ölçü hangisidir?", ["Arasındalık merkezîliği", "Derece merkezîliği", "Yoğunluk"], 0, "En kısa yollarda bulunma sıklığını ölçer."]},
+{h: "Özvektör merkezîliği ve PageRank", t: "**Özvektör merkezîliği (eigenvector centrality)**: Bir düğümün önemi yalnızca bağlantı sayısına değil, **bağlı olduğu düğümlerin önemine** de bağlıdır. “Önemli kişileri tanıyan kişi önemlidir.” Az ama çok etkili bağlantısı olan bir düğüm, çok ama önemsiz bağlantısı olan bir düğümden daha yüksek puan alabilir. Komşuluk matrisinin en büyük özdeğerine karşılık gelen özvektörle hesaplanır.\n\n**PageRank**: Google'ın kurucuları **Larry Page ve Sergey Brin**'in (1998) web sayfalarını sıralamak için geliştirdiği, özvektör merkezîliğinin **yönlü ağlara** uyarlanmış bir türüdür. Önemli sayfalardan gelen bağlantılar daha değerlidir; bir sayfanın verdiği oy, çıkan bağlantı sayısına bölünür. Rastgele gezinen bir kullanıcının o sayfada bulunma olasılığı olarak da yorumlanır.\n\n**Ağ merkezileşmesi (centralization)**: Tek bir düğümün değil **ağın bütününün** ne kadar tek bir merkeze bağımlı olduğunu ölçer; yıldız ağ en yüksek (1), halka ağ en düşük (0) merkezileşmeye sahiptir.",
+ d: {type: "table", head: ["Ölçü", "Soru", "Yorum"], rows: [["Derece", "Kaç bağlantısı var?", "popülerlik, etkinlik"], ["Yakınlık", "Herkese ne kadar yakın?", "hızlı yayılım"], ["Arasındalık", "Kaç yolun üzerinde?", "aracılık, denetim"], ["Özvektör", "Önemli kişilere bağlı mı?", "nüfuz"]]},
+ c: ["Bir düğümün önemini, bağlı olduğu düğümlerin önemine göre belirleyen merkezîlik ölçüsü hangisidir?", ["Özvektör merkezîliği", "Derece merkezîliği", "Yakınlık merkezîliği"], 0, "PageRank de bu yaklaşımın bir türüdür."]}
+],
+cards: [
+["Merkezîlik", "Düğümün ağdaki önemini / konumunu ölçen değer."],
+["Derece merkezîliği", "Doğrudan bağlantı sayısı; normalleştirme: /(n-1)."],
+["İç derece merkezîliği", "Prestij, popülerlik, etki."],
+["Yakınlık merkezîliği", "1 / Σ uzaklık; bilgiyi en hızlı yayma."],
+["Normalleştirilmiş yakınlık", "(n-1) / Σ uzaklık."],
+["Arasındalık merkezîliği", "En kısa yollarda bulunma; aracı, köprü, bekçi (Freeman)."],
+["Yapısal boşluklar", "Burt: grupları bağlayan aracılar avantaj elde eder."],
+["Özvektör merkezîliği", "Önemli düğümlere bağlı olmak önem kazandırır."],
+["PageRank", "Page ve Brin (1998); yönlü ağlarda özvektör benzeri sıralama."],
+["Ağ merkezileşmesi", "Ağın tek merkeze bağımlılığı; yıldız 1, halka 0."]
+],
+quiz: [
+["Bir düğümün diğer düğüm çiftleri arasındaki en kısa yollar üzerinde bulunma sıklığını ölçen merkezîlik hangisidir?", ["Arasındalık", "Derece", "Yakınlık", "Özvektör", "Yoğunluk"], 0, "Betweenness."],
+["Bilgiyi ağdaki tüm düğümlere en kısa sürede ulaştırabilecek düğümü belirlemek için hangi ölçü kullanılır?", ["Yakınlık merkezîliği", "Arasındalık merkezîliği", "İç derece", "Kümelenme katsayısı", "Modülerlik"], 0, "Ortalama uzaklığı en küçük olan düğüm."],
+["Google'ın web sayfalarını sıralamak için geliştirdiği algoritma hangi merkezîlik ölçüsüne dayanır?", ["Özvektör merkezîliği", "Derece merkezîliği", "Yakınlık merkezîliği", "Arasındalık merkezîliği", "Kümelenme katsayısı"], 0, "PageRank özvektör tabanlıdır."],
+["7 düğümlü bir ağda derecesi 3 olan düğümün normalleştirilmiş derece merkezîliği kaçtır?", ["0,5", "0,43", "3", "0,33", "1"], 0, "3 / (7-1) = 0,5."],
+["Bir düğümün diğer 4 düğüme uzaklıkları 1, 1, 2 ve 2 ise normalleştirilmiş yakınlık merkezîliği kaçtır?", ["0,67", "0,5", "0,17", "6", "1"], 0, "(n-1)/Σd = 4/6 ≈ 0,67."],
+["Yönlü bir ağda iç derecenin yüksek olması en çok neyi gösterir?", ["Prestij ve etki", "Girişkenlik", "Yalıtılmışlık", "Aracılık", "Yakınlık"], 0, "Çok kişi tarafından seçilme prestijdir."],
+["Derecesi düşük olmasına rağmen iki büyük grubu birbirine bağlayan tek düğümün hangi merkezîlik değeri yüksektir?", ["Arasındalık", "Derece", "İç derece", "Dış derece", "Kümelenme"], 0, "Gruplar arası tüm yollar ondan geçer."],
+["Ağ merkezileşmesi en yüksek olan yapı hangisidir?", ["Yıldız ağ", "Halka ağ", "Tam ağ", "Düzenli kafes", "Rastgele ağ"], 0, "Tek merkez her şeyi bağlar."]
+]
+},
+{
+title: "Pajek ile Ağların Çizimi ve Analizi", freq: 2,
+hook: "Elle on düğümü çizebilirsin ama on bin düğüm? Slovence “örümcek” anlamına gelen Pajek, yüz binlerce düğümlü ağları çizip ölçmek için tasarlanmış ücretsiz bir program.",
+focus: ["Pajek: Vladimir Batagelj ve Andrej Mrvar; büyük ağlar için ücretsiz Windows programı", "Pajek veri nesneleri: Network (.net), Partition (.clu), Vector (.vec), Permutation, Cluster, Hierarchy", ".net dosya biçimi: *Vertices, *Arcs (yönlü), *Edges (yönsüz)", "Ağ oluşturma: Network > Create Random Network; ağ okuma", "Draw penceresi ve yerleşim algoritmaları: Kamada-Kawai, Fruchterman-Reingold", "Analiz komutları: Network > Create Partition / Vector > Degree, Centrality (Closeness, Betweenness), Clustering Coefficients (CC1, CC2), Components, Small World"],
+lessons: [
+{h: "Pajek ve veri nesneleri", t: "**Pajek** (Slovence “örümcek”), **Vladimir Batagelj ve Andrej Mrvar** tarafından geliştirilen, **çok büyük ağların** (milyonlarca düğüm) analizi ve görselleştirilmesi için **ücretsiz** Windows programıdır.\n\nPajek'in ana penceresinde altı tür **veri nesnesi** listelenir:\n\n**Network (ağ)**: düğümler ve bağlantılar; uzantısı **.net**. **Partition (bölümleme)**: her düğümü bir sınıfa atar (cinsiyet, topluluk numarası, bileşen); **.clu**. **Vector (vektör)**: her düğüme sayısal bir değer atar (derece, merkezîlik puanı); **.vec**. **Permutation (permütasyon)**: düğümlerin yeniden sıralanması; **.per**. **Cluster (küme)**: düğümlerin bir alt kümesi; **.cls**. **Hierarchy (hiyerarşi)**: iç içe düğüm grupları; **.hie**.\n\nTüm nesneleri birlikte saklayan proje dosyası **.paj** uzantılıdır.",
+ d: {type: "table", head: ["Nesne", "Uzantı", "İçerik"], rows: [["Network", ".net", "düğüm + bağlantı"], ["Partition", ".clu", "düğüm sınıfları (tamsayı)"], ["Vector", ".vec", "düğüm değerleri (sayı)"], ["Permutation", ".per", "yeniden sıralama"], ["Proje", ".paj", "hepsi birden"]]},
+ tip: "Sınıf / grup = Partition (.clu). Sayısal ölçü = Vector (.vec).",
+ c: ["Pajek'te her düğüme derece ya da merkezîlik gibi sayısal bir değer atayan veri nesnesi hangisidir?", ["Vector (.vec)", "Partition (.clu)", "Network (.net)"], 0, "Partition sınıf, Vector sayısal değer tutar."]},
+{h: ".net dosyası ve ağ oluşturma", t: "Pajek ağ dosyası düz metindir:\n\n<pre class=\"code\">*Vertices 4\n1 \"Ali\"\n2 \"Ece\"\n3 \"Can\"\n4 \"Su\"\n*Edges\n1 2\n2 3\n*Arcs\n3 4 2</pre>\n\n<b>*Vertices n</b>: düğüm sayısı ve sırayla düğüm numarası ile etiketi. <b>*Edges</b>: **yönsüz** bağlantılar. <b>*Arcs</b>: **yönlü** bağlantılar (3 → 4). Üçüncü sayı bağlantının **ağırlığıdır**. Ayrıca *Edgeslist / *Arcslist biçimleri de vardır.\n\nAğ açma: **File > Network > Read**. Deneme için rastgele ağ oluşturma: **Network > Create Random Network** (ör. Total No. of Arcs/Edges, Bernoulli/Poisson, Scale Free gibi seçenekler). Özel ağlar için **Network > Create New Network** menüsü kullanılır.",
+ c: ["Pajek .net dosyasında yönlü bağlantılar hangi başlık altında listelenir?", ["*Arcs", "*Edges", "*Vertices"], 0, "*Edges yönsüz, *Arcs yönlü bağlantılardır."]},
+{h: "Çizim ve yerleşim", t: "Ağ, **Draw > Network** (ya da Ctrl+G) ile **Draw (çizim) penceresinde** gösterilir. Düğümlerin ekrandaki konumunu **yerleşim (layout) algoritmaları** belirler: Draw penceresinde **Layout > Energy** menüsünde:\n\n**Kamada-Kawai**: Bağlantıları yay gibi düşünür; çizimdeki uzaklıkları ağdaki en kısa yol uzaklıklarına yaklaştırmaya çalışır; küçük-orta ağlar için güzel sonuç verir. **Fruchterman-Reingold**: Bağlı düğümler birbirini **çeker**, tüm düğümler birbirini **iter** (kuvvet yönelimli); büyük ağlarda daha hızlıdır. Ayrıca **Circular** (çember) yerleşimi vardır.\n\nPartition ile düğümler **renklendirilir** (Draw > Network + First Partition), Vector ile düğüm **büyüklükleri** ayarlanır (Draw > Network + First Partition + First Vector). Çizim **Export > 2D > Bitmap / EPS / SVG** ile dışa aktarılır.",
+ d: {type: "cols", cols: [{h: "Kamada-Kawai", items: ["yay modeli", "çizim uzaklığı ≈ yol uzaklığı", "küçük-orta ağ"]}, {h: "Fruchterman-Reingold", items: ["çekme + itme kuvvetleri", "hızlı", "büyük ağ"]}]},
+ c: ["Pajek'te bağlı düğümlerin birbirini çektiği, tüm düğümlerin birbirini ittiği kuvvet yönelimli yerleşim algoritması hangisidir?", ["Fruchterman-Reingold", "Circular", "Random"], 0, "Kamada-Kawai ise yay (enerji) modelidir."]},
+{h: "Pajek ile analiz", t: "Pajek'te analizler genellikle bir **Partition** ya da **Vector** üretir:\n\n**Derece**: <code>Network &gt; Create Partition &gt; Degree &gt; All / Input / Output</code> (All toplam derece, Input iç derece, Output dış derece).\n\n**Merkezîlik**: <code>Network &gt; Create Vector &gt; Centrality &gt; Closeness</code> (yakınlık) ya da <code>Betweenness</code> (arasındalık). Sonuç her düğüm için bir Vector'dür.\n\n**Kümelenme katsayısı**: <code>Network &gt; Create Vector &gt; Clustering Coefficients &gt; CC1</code> (birinci dereceden komşulara göre yerel kümelenme) ya da CC2 (ikinci dereceden komşular). Ortalama kümelenme raporda yazılır.\n\n**Bileşenler**: <code>Network &gt; Create Partition &gt; Components &gt; Strong / Weak</code>. **Küçük dünya analizi**: Network > Create Vector > **Small World** benzeri komutlar ortalama yol uzunluğu ve kümelenme sonuçlarını verir; uzaklıklar için <code>Network &gt; Create Vector &gt; Distribution of Distances</code>. **Topluluk**: <code>Network &gt; Create Partition &gt; Communities &gt; Louvain Method</code>.\n\nSonuçlar **Info > Partition / Vector** ile tablo ve istatistik olarak görüntülenir.",
+ d: {type: "tree", root: "Network menüsü", kids: ["Create Partition: Degree, Components, Communities", "Create Vector: Centrality (Closeness, Betweenness)", "Create Vector: Clustering Coefficients (CC1, CC2)", "Create Random Network"]},
+ tip: "Pajek yolu: Network > Create Vector > Centrality > Closeness. Kümelenme: CC1.",
+ c: ["Pajek'te yakınlık merkezîliği hangi menü yolu ile hesaplanır?", ["Network > Create Vector > Centrality > Closeness", "File > Network > Read", "Draw > Network"], 0, "Merkezîlik sonuçları Vector olarak üretilir."]}
+],
+cards: [
+["Pajek", "Batagelj ve Mrvar; büyük ağlar için ücretsiz; “örümcek”."],
+["Network", "Düğüm + bağlantı; .net"],
+["Partition", "Düğüm sınıfları (tamsayı); .clu"],
+["Vector", "Düğüm değerleri (sayısal); .vec"],
+[".paj", "Tüm Pajek nesnelerini içeren proje dosyası."],
+["*Edges / *Arcs", "Yönsüz / yönlü bağlantılar."],
+["Rastgele ağ", "Network > Create Random Network."],
+["Kamada-Kawai / Fruchterman-Reingold", "Yay modeli / çekme-itme kuvvetleri; Layout > Energy."],
+["Derece (Pajek)", "Network > Create Partition > Degree > All / Input / Output."],
+["Yakınlık (Pajek)", "Network > Create Vector > Centrality > Closeness."],
+["CC1", "Pajek'te birinci dereceden komşulara göre kümelenme katsayısı."]
+],
+quiz: [
+["Pajek'te deneme amaçlı rastgele bir ağ oluşturmak için hangi komut kullanılır?", ["Network > Create Random Network", "File > Network > Read", "Draw > Network", "Info > Network", "Layout > Energy"], 0, "Rastgele ağ Network menüsünden oluşturulur."],
+["Pajek'te düğümleri gruplara (sınıflara) ayıran veri nesnesi hangisidir?", ["Partition", "Vector", "Network", "Permutation", "Hierarchy"], 0, "Partition .clu uzantılıdır."],
+["Pajek ağ dosyasında yönsüz bağlantılar hangi anahtar sözcükle başlar?", ["*Edges", "*Arcs", "*Vertices", "*Matrix", "*Network"], 0, "*Arcs yönlüdür."],
+["Pajek'te birinci dereceden komşulara göre yerel kümelenme katsayısını veren seçenek hangisidir?", ["CC1", "CC2", "Closeness", "Degree", "Components"], 0, "CC2 ikinci dereceden komşuları dikkate alır."],
+["Pajek'te bir yönlü ağdaki düğümlerin iç derecelerini bulmak için Degree menüsünde hangi seçenek seçilir?", ["Input", "Output", "All", "Weak", "Strong"], 0, "Input gelen bağlantıları sayar."],
+["Pajek'in tüm veri nesnelerini tek dosyada saklayan proje dosyasının uzantısı nedir?", [".paj", ".net", ".clu", ".vec", ".csv"], 0, "Pajek project file."],
+["Çizimdeki uzaklıkları ağdaki en kısa yol uzaklıklarına yaklaştırmaya çalışan yerleşim algoritması hangisidir?", ["Kamada-Kawai", "Fruchterman-Reingold", "Circular", "Random", "Grid"], 0, "Yay (enerji) modeli kullanır."],
+["Pajek'te arasındalık merkezîliği sonucu hangi veri nesnesi olarak üretilir?", ["Vector", "Partition", "Network", "Cluster", "Hierarchy"], 0, "Sayısal düğüm değerleri Vector'dür."]
+]
+},
+{
+title: "NodeXL ile Ağların Çizimi ve Analizi", freq: 2,
+hook: "Excel'i zaten biliyorsun. NodeXL, Excel'e eklenen bir şablonla ağ verisini tablo gibi girip tek tıkla ağ çizimine, merkezîlik ölçülerine ve topluluklara dönüştürür.",
+focus: ["NodeXL: Social Media Research Foundation; Microsoft Excel şablonu / eklentisi", "Çalışma sayfaları: Edges, Vertices, Groups, Group Vertices, Overall Metrics", "Veri girişi ve içe aktarma (Import): dosya, sosyal medya, e-posta ağları", "Grafik bölmesi: Show Graph, Refresh Graph, yerleşim seçenekleri", "Graph Metrics: derece, merkezîlik, kümelenme katsayısı", "Groups: Group by Cluster (Clauset-Newman-Moore, Wakita-Tsurumi, Girvan-Newman); Autofill Columns"],
+lessons: [
+{h: "NodeXL nedir?", t: "**NodeXL**, **Social Media Research Foundation** tarafından geliştirilen, **Microsoft Excel** üzerinde çalışan bir ağ analizi ve görselleştirme **şablonudur / eklentisidir**. Temel sürümü (Basic) ücretsizdir; sosyal medyadan veri çekme gibi gelişmiş özellikler **Pro** sürümündedir. En büyük avantajı programlama bilmeyen kullanıcıların tanıdık Excel ortamında çalışabilmesidir; Pajek'e göre daha küçük ağlar için uygundur.\n\nNodeXL çalışma kitabında **çalışma sayfaları**: **Edges**: her satırda bir bağlantı; **Vertex 1** ve **Vertex 2** sütunları (ve ağırlık, renk, kalınlık gibi görsel özellikler). **Vertices**: düğümler ve özellikleri (renk, şekil, boyut, etiket) ile hesaplanan ölçüler. **Groups** ve **Group Vertices**: topluluklar ve her topluluğa ait düğümler. **Overall Metrics**: ağın genel ölçüleri (düğüm/bağlantı sayısı, yoğunluk, çap, bileşen sayısı).\n\nYönlü ya da yönsüz ağ seçimi şeritteki **Graph Type: Directed / Undirected** ile yapılır.",
+ d: {type: "cols", cols: [{h: "Edges", items: ["Vertex 1", "Vertex 2", "ağırlık, renk"]}, {h: "Vertices", items: ["düğüm adı", "renk, şekil, boyut", "ölçüler"]}, {h: "Groups", items: ["topluluk listesi", "Group Vertices"]}, {h: "Overall Metrics", items: ["yoğunluk", "çap, bileşen"]}]},
+ c: ["NodeXL'de bağlantıların Vertex 1 ve Vertex 2 sütunlarıyla girildiği çalışma sayfası hangisidir?", ["Edges", "Vertices", "Groups"], 0, "Her satır bir bağlantıdır."]},
+{h: "Veri alma ve çizim", t: "Veri NodeXL'e iki yolla girer: **Elle**: Edges sayfasına Vertex 1 - Vertex 2 çiftleri yazılır. **İçe aktarma**: şeritte **NodeXL > Data > Import** menüsü: başka bir Excel çalışma kitabından, CSV / Pajek / UCINET / GraphML dosyalarından, **e-posta** ağından, (Pro sürümde) **Twitter/X, YouTube, Flickr, Wikipedia** gibi kaynaklardan.\n\nVeriler girildikten sonra sağdaki **Document Actions / grafik bölmesinde** **Show Graph** ile ağ çizilir. Veriler ya da görsel özellikler değiştirildiğinde çizimin güncellenmesi için **Refresh Graph** kullanılır. Yerleşim (layout) menüsünde **Fruchterman-Reingold** (varsayılan), **Harel-Koren Fast Multiscale**, Circle, Grid, Sugiyama gibi seçenekler vardır.\n\nGörsel özellikler Edges ve Vertices sayfalarındaki **Color, Shape, Size, Opacity, Label** sütunlarıyla ya da **Autofill Columns** ile otomatik olarak (ör. düğüm boyutunu dereceye göre) ayarlanır.",
+ d: {type: "flow", items: ["Data > Import", "Edges sayfası dolar", "Show Graph", "görsel ayarlar / Autofill", "Refresh Graph"]},
+ c: ["NodeXL'de veriler değiştirildikten sonra ağ çiziminin güncellenmesi için hangi komut kullanılır?", ["Refresh Graph", "Show Graph", "Import"], 0, "Refresh Graph çizimi yeniden oluşturur."]},
+{h: "Graph Metrics", t: "Ağ ölçüleri şeritte **NodeXL > Analysis > Graph Metrics** ile hesaplanır. Açılan pencerede istenen ölçüler işaretlenip **Calculate Metrics** denir:\n\n**Overall graph metrics**: düğüm ve bağlantı sayısı, **bağlantılı bileşen** sayısı, **çap (maximum geodesic distance)**, **ortalama uzaklık**, **yoğunluk**, modülerlik. **Vertex degree / in-degree / out-degree**. **Vertex betweenness and closeness centrality**. **Vertex eigenvector centrality**. **Vertex PageRank**. **Vertex clustering coefficient**. **Edge reciprocation** (karşılıklılık).\n\nDüğüm ölçüleri **Vertices** sayfasında yeni sütunlar olarak, genel ölçüler **Overall Metrics** sayfasında görünür. Sonra **Autofill Columns** ile örneğin düğüm boyutu **Betweenness Centrality** sütununa göre ayarlanarak en etkili düğümler görsel olarak öne çıkarılır. **Filtreleme** (Dynamic Filters) ile belirli eşiğin altındaki düğümler gizlenebilir.",
+ c: ["NodeXL'de derece, arasındalık ve yakınlık gibi ölçüleri hesaplamak için hangi komut kullanılır?", ["Graph Metrics", "Import", "Refresh Graph"], 0, "Analysis > Graph Metrics > Calculate Metrics."]},
+{h: "Gruplar (topluluklar)", t: "NodeXL'de topluluklar **Groups** menüsüyle bulunur. **NodeXL > Analysis > Groups > Group by Cluster** komutu topluluk bulma algoritmasını çalıştırır; seçenekler:\n\n**Clauset-Newman-Moore**: modülerliği açgözlü (greedy) biçimde artırır; büyük ağlarda hızlıdır (varsayılan). **Wakita-Tsurumi**: CNM'nin daha dengeli kümeler üreten, çok büyük ağlar için hızlandırılmış türü. **Girvan-Newman**: bağlantı arasındalığına dayanır; doğru ama yavaştır.\n\nDiğer gruplama seçenekleri: **Group by Vertex Attribute** (bir sütundaki değere göre, ör. bölüm), **Group by Connected Component** (bileşenlere göre), **Group by Motif**.\n\nSonuçlar **Groups** sayfasında (her grubun adı, rengi, şekli, düğüm sayısı) ve **Group Vertices** sayfasında (her grubun **hangi düğümleri içerdiği**) listelenir. Grafik seçeneklerinde **Layout Each Group in Its Own Box** ile her topluluk ayrı kutuda çizilir.",
+ d: {type: "tree", root: "Groups > Group by Cluster", kids: ["Clauset-Newman-Moore (hızlı, varsayılan)", "Wakita-Tsurumi (çok büyük ağ)", "Girvan-Newman (arasındalık, yavaş)"]},
+ tip: "Hangi düğüm hangi grupta? Group Vertices sayfası. Grup listesi: Groups sayfası.",
+ c: ["NodeXL'de her topluluğa ait düğümlerin listelendiği çalışma sayfası hangisidir?", ["Group Vertices", "Edges", "Overall Metrics"], 0, "Groups sayfası grupları, Group Vertices üyeleri gösterir."]}
+],
+cards: [
+["NodeXL", "Excel tabanlı ağ analizi şablonu; Social Media Research Foundation."],
+["Edges sayfası", "Vertex 1 - Vertex 2 bağlantı listesi."],
+["Vertices sayfası", "Düğümler, görsel özellikler ve hesaplanan ölçüler."],
+["Overall Metrics", "Yoğunluk, çap, bileşen sayısı gibi genel ölçüler."],
+["Import", "Dosya, e-posta, sosyal medyadan veri alma."],
+["Show / Refresh Graph", "Ağı çizer / değişiklik sonrası günceller."],
+["Graph Metrics", "Derece, arasındalık, yakınlık, özvektör, PageRank, kümelenme hesaplar."],
+["Autofill Columns", "Görsel özellikleri bir ölçüye göre otomatik doldurur."],
+["Group by Cluster", "Topluluk bulma: Clauset-Newman-Moore, Wakita-Tsurumi, Girvan-Newman."],
+["Group Vertices", "Her topluluğun içerdiği düğümleri listeler."]
+],
+quiz: [
+["NodeXL hangi yazılım üzerinde çalışır?", ["Microsoft Excel", "Microsoft Word", "SPSS", "Pajek", "Access"], 0, "Excel şablonu / eklentisidir."],
+["NodeXL'de topluluk bulma algoritmalarını çalıştıran komut hangisidir?", ["Group by Cluster", "Refresh Graph", "Import", "Show Graph", "Autofill Columns"], 0, "Groups menüsündedir."],
+["NodeXL'de ağın yoğunluğu, çapı ve bileşen sayısı gibi genel ölçüler hangi sayfada görüntülenir?", ["Overall Metrics", "Edges", "Groups", "Group Vertices", "Vertices"], 0, "Genel ağ ölçüleri buradadır."],
+["Aşağıdakilerden hangisi NodeXL'in Group by Cluster seçeneklerinden biri değildir?", ["Kamada-Kawai", "Clauset-Newman-Moore", "Wakita-Tsurumi", "Girvan-Newman", "Hiçbiri"], 0, "Kamada-Kawai bir yerleşim algoritmasıdır."],
+["NodeXL'e başka bir dosyadan ya da sosyal medyadan ağ verisi almak için hangi menü kullanılır?", ["Import", "Export", "Graph Metrics", "Groups", "Refresh Graph"], 0, "Data > Import."],
+["Düğüm boyutlarını arasındalık merkezîliğine göre otomatik ayarlamak için NodeXL'de hangi özellik kullanılır?", ["Autofill Columns", "Import", "Group by Cluster", "Refresh Graph", "Dynamic Filters"], 0, "Bir sütun değerini görsel özelliğe eşler."],
+["NodeXL'de bağlantıların yönlü mü yönsüz mü olduğu nereden belirlenir?", ["Graph Type seçeneğinden", "Groups sayfasından", "Overall Metrics sayfasından", "Autofill Columns'tan", "Import penceresinden zorunlu olarak"], 0, "Directed / Undirected seçimi."],
+["NodeXL'de düğümlerin renk, şekil ve boyut gibi özellikleri hangi sayfada tutulur?", ["Vertices", "Edges", "Groups", "Overall Metrics", "Group Vertices"], 0, "Düğüm özellikleri Vertices sayfasındadır."]
+]
+}
+]
+});

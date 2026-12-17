@@ -1,0 +1,351 @@
+(window.YBS = window.YBS || []).push({
+id: "ybs306", code: "YBS306U", name: "İleri Programlama", short: "İleri Prog. (Java)", sem: 6, color: "#ff5c8a", mid: 4,
+about: "Java ile nesneye yönelik programlama: sınıf ve nesne, kurucular, sarmalama, kalıtım, çok biçimlilik, soyut sınıflar ve arayüzler, kural dışı durum (exception) yönetimi ve Swing ile grafik kullanıcı arayüzü.",
+exam: "Sorular dengeli dağılıyor; en çok soru Java'ya giriş (2. ünite) ve sınıf tanımlama (4. ünite) ünitelerinden geliyor. Kısa kod parçası verip “çıktı nedir” diye sormak çok yaygın. NYP'nin dört temel ilkesi, erişim belirleyicileri, kurucu, this ve super, overloading ile overriding farkı, abstract ile interface farkı, try-catch-finally akışı ve checked/unchecked ayrımı klasik sorulardır.",
+units: [
+{
+title: "Nesneye Yönelik Programlamaya Giriş", freq: 2,
+hook: "Bir araba oyunu yazdığını düşün. Her arabanın rengi, hızı, yakıtı var; hepsi gaza basabiliyor, fren yapabiliyor. Bunları tek tek değişkenlerle yönetmek yerine “Araba” diye bir kalıp çizip ondan istediğin kadar araba üretsen? İşte nesneye yönelik programlama.",
+focus: ["Yapısal (prosedürel) programlama ile nesneye yönelik programlama (NYP) farkı", "Sınıf (class) ve nesne (object) kavramları; nitelik (alan) ve davranış (metot)", "NYP'nin dört temel ilkesi: soyutlama, sarmalama, kalıtım, çok biçimlilik", "Mesaj gönderme: nesnelerin metot çağırarak iletişim kurması", "UML sınıf diyagramı gösterimi (+ public, - private, # protected)"],
+lessons: [
+{h: "Prosedürelden nesneye", t: "İlk programlama dilleri (C, Pascal, Fortran) **yapısal / prosedürel** yaklaşımı kullanır: program, sırayla çağrılan **fonksiyonlardan** oluşur, veri ve onu işleyen kod birbirinden ayrıdır. Program büyüdükçe hangi fonksiyonun hangi veriyi değiştirdiğini izlemek zorlaşır.\n\n**Nesneye Yönelik Programlama (NYP, OOP)** ise gerçek dünyayı **nesneler** üzerinden modeller. Her nesne kendi **verisini** (durum) ve o veri üzerinde çalışan **davranışlarını** bir arada taşır. Bu yaklaşım ilk kez **Simula** (1960'lar) ile ortaya çıktı, **Smalltalk** ile olgunlaştı; bugün **Java, C#, C++, Python** NYP'yi destekler.\n\nNYP'nin kazandırdıkları: **yeniden kullanılabilirlik** (kalıtım ile), **bakım kolaylığı**, **modülerlik**, gerçek dünyaya yakın modelleme ve büyük ekiplerde çalışma rahatlığı.",
+ d: {type: "cols", cols: [{h: "Prosedürel", items: ["fonksiyon merkezli", "veri ve kod ayrı", "yukarıdan aşağı tasarım", "C, Pascal"]}, {h: "Nesneye yönelik", items: ["nesne merkezli", "veri + metot birlikte", "aşağıdan yukarı tasarım", "Java, C#, C++"]}]},
+ c: ["Veriyi ve o veriyi işleyen kodu aynı yapıda birleştiren yaklaşım hangisidir?", ["Nesneye yönelik programlama", "Prosedürel programlama", "Makine dili programlama"], 0, "NYP'de nesne hem veriyi hem davranışı taşır."]},
+{h: "Sınıf ve nesne", t: "**Sınıf (class)**, nesnelerin hangi özelliklere ve davranışlara sahip olacağını tanımlayan **kalıp / şablondur**. Kurabiye kalıbı gibi düşün: kalıp tek, kurabiye çok.\n\n**Nesne (object)** ise sınıftan üretilmiş somut bir örnektir; buna **örnek (instance)** de denir. Sınıftan nesne üretmeye **örnekleme (instantiation)** denir ve Java'da **new** anahtar sözcüğüyle yapılır.\n\nSınıfın iki bileşeni vardır: **nitelikler** (alan, field, özellik, durum değişkeni): renk, hız. **Davranışlar** (metot, method): hızlan(), frenYap(). Bir nesnenin niteliklerinin o anki değerleri o nesnenin **durumunu (state)** oluşturur.",
+ d: {type: "tree", root: "Sınıf: Araba (kalıp)", kids: ["nesne: araba1 (kırmızı, 90 km/s)", "nesne: araba2 (mavi, 50 km/s)", "nesne: araba3 (siyah, 0 km/s)"]},
+ ex: "Öğrenci sınıfının nitelikleri: numara, ad, ortalama. Davranışları: dersKaydol(), notGoruntule(). Ayşe ve Mehmet bu sınıftan üretilmiş iki ayrı nesnedir; aynı metotlara sahiptir ama nitelik değerleri (durumları) farklıdır.",
+ c: ["Sınıftan somut bir nesne oluşturma işlemine ne ad verilir?", ["Örnekleme (instantiation)", "Kalıtım", "Derleme"], 0, "Java'da new ile örnekleme yapılır."]},
+{h: "Dört temel ilke", t: "NYP dört temel ilke üzerine kuruludur (sınavın gözdesi):\n\n**1. Soyutlama (abstraction)**: Nesnenin yalnızca konuyla ilgili önemli özelliklerini öne çıkarıp gereksiz ayrıntıları gizlemek. Araba sürerken motorun içini bilmen gerekmez; direksiyon ve pedallar yeter.\n\n**2. Sarmalama / kapsülleme (encapsulation)**: Veriyi ve metotları bir arada tutup veriyi dışarıdan doğrudan erişime **kapatmak**; erişimi yalnızca metotlar (get/set) üzerinden vermek. **Bilgi gizleme (information hiding)** olarak da bilinir.\n\n**3. Kalıtım (inheritance)**: Var olan bir sınıfın özelliklerini yeni bir sınıfa **miras** bırakmak. Kod tekrarını azaltır, “**is-a / bir türüdür**” ilişkisi kurar.\n\n**4. Çok biçimlilik (polymorphism)**: Aynı mesaja (metot çağrısına) farklı nesnelerin **farklı biçimlerde** yanıt vermesi. ciz() çağrısı daireyi daire, kareyi kare olarak çizer.",
+ d: {type: "hub", c: "NYP", items: ["Soyutlama: önemliyi göster", "Sarmalama: veriyi gizle", "Kalıtım: miras al", "Çok biçimlilik: aynı çağrı, farklı davranış"]},
+ tip: "Bilgi gizleme = sarmalama. “is-a” = kalıtım. “Aynı ad, farklı davranış” = çok biçimlilik.",
+ c: ["Bir nesnenin verilerine dışarıdan doğrudan erişimi engelleyip erişimi metotlarla sınırlayan ilke hangisidir?", ["Sarmalama (kapsülleme)", "Kalıtım", "Çok biçimlilik"], 0, "Sarmalama bilgi gizleme olarak da bilinir."]},
+{h: "Mesajlaşma ve UML", t: "Nesneler birbirleriyle **mesaj göndererek** iletişim kurar. Mesaj göndermek, bir nesnenin başka bir nesnenin **metodunu çağırması** demektir: <code>sofor.sur(araba)</code>, <code>araba.hizlan(10)</code>. Mesajı alan nesne, kendi metoduna göre davranır.\n\nNesneler arasındaki ilişkiler: **kalıtım (is-a)**: Öğrenci bir Kişidir. **İçerme / birleşim (has-a)**: Arabanın bir Motoru vardır. **İlişki (association)**: Öğretmen Ders verir.\n\nSınıflar **UML sınıf diyagramı** ile çizilir: üç bölmeli bir kutu; en üstte **sınıf adı**, ortada **nitelikler**, altta **metotlar**. Erişim belirleyicileri sembolle gösterilir: **+ public**, **- private**, **# protected**, **~ package (varsayılan)**.",
+ d: {type: "layers", items: ["Ogrenci (sınıf adı)", "- numara : int    - ad : String", "+ dersKaydol(d : Ders) : void    + getAd() : String"], note: "UML sınıf kutusu: ad / nitelikler / metotlar"},
+ c: ["UML sınıf diyagramında bir niteliğin önündeki “-” işareti neyi ifade eder?", ["private", "public", "protected"], 0, "+ public, - private, # protected, ~ paket."]}
+],
+cards: [
+["Sınıf (class)", "Nesnelerin nitelik ve davranışlarını tanımlayan kalıp / şablon."],
+["Nesne (object)", "Sınıftan üretilmiş somut örnek (instance); kendi durumu vardır."],
+["Örnekleme", "Sınıftan nesne oluşturma; Java'da <code>new</code> ile."],
+["NYP'nin 4 ilkesi", "Soyutlama, sarmalama, kalıtım, çok biçimlilik."],
+["Soyutlama", "Önemli özellikleri gösterip gereksiz ayrıntıyı gizlemek."],
+["Sarmalama", "Veri + metodu birleştirip veriyi dışarıya kapatmak (bilgi gizleme)."],
+["Kalıtım", "Var olan sınıfın özelliklerini yeni sınıfa aktarmak; is-a ilişkisi."],
+["Çok biçimlilik", "Aynı mesaja farklı nesnelerin farklı yanıt vermesi."],
+["Mesaj gönderme", "Bir nesnenin başka nesnenin metodunu çağırması."],
+["UML sembolleri", "+ public, - private, # protected, ~ paket (varsayılan)."]
+],
+quiz: [
+["Aşağıdakilerden hangisi nesneye yönelik programlamanın temel ilkelerinden biri değildir?", ["Derleme", "Soyutlama", "Sarmalama", "Kalıtım", "Çok biçimlilik"], 0, "Dört ilke: soyutlama, sarmalama, kalıtım, çok biçimlilik."],
+["Nesnelerin oluşturulmasında kullanılan kalıba ne ad verilir?", ["Sınıf", "Metot", "Değişken", "Paket", "Arayüz"], 0, "Sınıf, nesnelerin şablonudur."],
+["“Öğrenci bir Kişidir” ifadesi hangi NYP kavramıyla modellenir?", ["Kalıtım", "Sarmalama", "Soyutlama", "Aşırı yükleme", "İçerme"], 0, "is-a ilişkisi kalıtımdır."],
+["“Arabanın bir motoru vardır” ifadesi hangi ilişkiyi gösterir?", ["İçerme (has-a)", "Kalıtım (is-a)", "Çok biçimlilik", "Soyutlama", "Aşırı yükleme"], 0, "has-a ilişkisi içerme / birleşimdir."],
+["Bir nesnenin niteliklerinin belirli bir andaki değerlerine ne ad verilir?", ["Durum (state)", "Davranış", "Sınıf", "Mesaj", "Arayüz"], 0, "Nitelik değerleri nesnenin durumudur."],
+["Aynı ciz() çağrısının daire nesnesinde daire, kare nesnesinde kare çizmesi hangi ilkeye örnektir?", ["Çok biçimlilik", "Sarmalama", "Kalıtım", "Soyutlama", "Örnekleme"], 0, "Aynı mesaj, farklı davranış: çok biçimlilik."],
+["UML sınıf diyagramında “#” sembolü hangi erişim belirleyicisini gösterir?", ["protected", "public", "private", "static", "final"], 0, "# protected'dır."],
+["Nesneye yönelik programlama yaklaşımını ilk kez kullanan programlama dili hangisidir?", ["Simula", "Java", "C", "Fortran", "Pascal"], 0, "Simula 1960'larda NYP kavramlarını getirdi."],
+["Nesnelerin birbirlerinin metotlarını çağırarak iletişim kurmasına ne denir?", ["Mesaj gönderme", "Kalıtım", "Derleme", "Örnekleme", "Soyutlama"], 0, "Metot çağrısı nesneler arası mesajdır."]
+]
+},
+{
+title: "Java Programlama Diline Giriş", freq: 3,
+hook: "Java'nın sloganı “Bir kez yaz, her yerde çalıştır.” Aynı programı Windows'ta derle, Linux'ta ve telefonda çalıştır. Sırrı: araya giren sanal bir makine.",
+focus: ["Java'nın tarihçesi (Sun Microsystems, James Gosling, 1995; bugün Oracle) ve özellikleri", "JDK, JRE, JVM farkı; bytecode ve platform bağımsızlığı", ".java → javac → .class → java (JVM) süreci", "main metodu, System.out.println, yorum satırları", "İlkel veri türleri (byte, short, int, long, float, double, char, boolean) ve String", "Değişken adlandırma kuralları, operatörler, tür dönüşümü"],
+lessons: [
+{h: "Java'nın doğuşu ve özellikleri", t: "Java, **Sun Microsystems**'te **James Gosling** önderliğinde geliştirildi; ilk adı **Oak**'tı, **1995**'te Java adıyla duyuruldu. 2010'da Sun'ı satın alan **Oracle** bugün Java'nın sahibidir.\n\nJava'nın öne çıkan özellikleri: **Platform bağımsız** (“Write Once, Run Anywhere”), **nesneye yönelik**, **basit** (C++'taki işaretçiler, çoklu sınıf kalıtımı gibi karmaşık yapılar yok), **güvenli**, **sağlam** (güçlü tür denetimi, otomatik bellek yönetimi), **çok iş parçacıklı (multithreaded)**, **dağıtık** ve **otomatik çöp toplama (garbage collection)**.\n\nJava sürümleri: **Java SE** (Standard Edition, masaüstü), **Java EE / Jakarta EE** (Enterprise, sunucu), **Java ME** (Micro Edition, gömülü cihazlar). Android uygulamaları da Java (ve Kotlin) ile yazılır.",
+ d: {type: "timeline", items: [["1991", "Green Projesi", "Oak dili"], ["1995", "Java 1.0", "Sun duyurdu"], ["2006", "Açık kaynak", "OpenJDK"], ["2010", "Oracle", "Sun'ı satın aldı"], ["bugün", "LTS sürümler", "Java 17, 21"]]},
+ tip: "Java'da işaretçi (pointer) yok, sınıflarda çoklu kalıtım yok, bellek çöp toplayıcıyla otomatik temizlenir.",
+ c: ["Java programlama dilinin ilk adı nedir?", ["Oak", "Green", "Coffee"], 0, "Gosling'in ekibi dili önce Oak olarak adlandırdı."]},
+{h: "JDK, JRE, JVM ve bytecode", t: "Java kaynak kodu **.java** uzantılı dosyaya yazılır. **javac** derleyicisi bu kodu doğrudan makine diline değil, **bytecode** adı verilen ara koda çevirir ve **.class** dosyası üretir. Bytecode'u ise **JVM (Java Virtual Machine, Java Sanal Makinesi)** yorumlayarak / JIT ile derleyerek çalıştırır. Her işletim sisteminin kendi JVM'i olduğu için aynı .class dosyası her yerde çalışır: **platform bağımsızlığın sırrı budur.**\n\n**JVM**: Bytecode'u çalıştıran sanal makine. **JRE (Java Runtime Environment)**: JVM + standart kütüphaneler; yalnızca **çalıştırmak** için yeter. **JDK (Java Development Kit)**: JRE + derleyici (javac) + hata ayıklayıcı vb. geliştirme araçları; program **yazmak** için gerekir.\n\nGeliştirme ortamı (IDE) olarak **NetBeans, Eclipse, IntelliJ IDEA** kullanılır.",
+ d: {type: "flow", items: ["Merhaba.java (kaynak kod)", "javac (derleyici)", "Merhaba.class (bytecode)", "JVM (yorumlar / JIT)", "Windows / Linux / macOS"]},
+ d2: {type: "layers", items: ["JDK = JRE + javac, jdb, javadoc…", "JRE = JVM + kütüphaneler", "JVM = bytecode'u çalıştırır"], note: "İç içe katmanlar: JDK en kapsamlısıdır"},
+ c: ["Java derleyicisinin ürettiği, JVM tarafından çalıştırılan ara koda ne ad verilir?", ["Bytecode", "Makine kodu", "Kaynak kod"], 0, ".class dosyaları bytecode içerir."]},
+{h: "İlk program", t: "Her Java uygulaması en az bir **sınıf** içerir ve çalışma **main** metodundan başlar. Dosya adı, içindeki **public sınıfın adıyla aynı** olmalıdır (Merhaba.java).\n\n<pre class=\"code\">public class Merhaba {\n  public static void main(String[] args) {\n    // tek satır yorum\n    System.out.println(\"Merhaba YBS!\");\n  }\n}</pre>\n\n**public**: her yerden erişilebilir. **static**: nesne oluşturmadan çağrılabilir (JVM main'i nesne oluşturmadan çağırır). **void**: değer döndürmez. **String[] args**: komut satırı argümanları.\n\n**System.out.println()** yazdırıp alt satıra geçer, **print()** aynı satırda kalır. Yorumlar: <code>//</code> tek satır, <code>/* … */</code> çok satır, <code>/&#42;&#42; … &#42;/</code> javadoc belgelendirme yorumu. Java **büyük-küçük harfe duyarlıdır**: Main ile main farklıdır. Her deyim <b>;</b> ile biter.",
+ tip: "Çalıştırma: javac Merhaba.java (derle) sonra java Merhaba (çalıştır, uzantısız).",
+ c: ["Java uygulamalarında programın çalışmaya başladığı metot hangisidir?", ["main", "start", "run"], 0, "public static void main(String[] args)."]},
+{h: "Veri türleri, değişkenler, operatörler", t: "Java'da **8 ilkel (primitive) veri türü** vardır:\n\n<div class=\"tbl\"><table><tr><th>Tür</th><th>Boyut</th><th>Örnek</th></tr><tr><td>byte</td><td>1 bayt (-128…127)</td><td>byte b = 10;</td></tr><tr><td>short</td><td>2 bayt</td><td>short s = 300;</td></tr><tr><td>int</td><td>4 bayt</td><td>int n = 25;</td></tr><tr><td>long</td><td>8 bayt</td><td>long l = 5L;</td></tr><tr><td>float</td><td>4 bayt</td><td>float f = 2.5f;</td></tr><tr><td>double</td><td>8 bayt</td><td>double d = 2.5;</td></tr><tr><td>char</td><td>2 bayt (Unicode)</td><td>char c = 'A';</td></tr><tr><td>boolean</td><td>true / false</td><td>boolean b = true;</td></tr></table></div>\n\n**String** ilkel değil, bir **sınıftır** (referans türü): <code>String ad = \"Ali\";</code>. **Adlandırma kuralları**: harf, _ veya $ ile başlar; **rakamla başlayamaz**; boşluk içeremez; **anahtar sözcük** (int, class…) olamaz. Gelenek: değişken ve metotlar **camelCase** (ogrenciNo), sınıflar **PascalCase** (OgrenciKaydi), sabitler **BÜYÜK_HARF** (final double PI).\n\n**Operatörler**: aritmetik (+ - * / %), atama (= += -=), artırma (++ --), karşılaştırma (== != &lt; &gt;), mantıksal (&amp;&amp; || !). Tamsayı bölmesi küsuratı atar: <code>7 / 2</code> = **3**, <code>7 % 2</code> = **1**. **Tür dönüşümü**: küçükten büyüğe otomatik (int → double), büyükten küçüğe **cast** gerekir: <code>(int) 3.9</code> = **3**.",
+ ex: "int x = 5; int y = x++; ifadesinden sonra y = 5, x = 6 olur (önce ata, sonra artır). int y = ++x; olsaydı önce artırıp sonra atardı (y = 6).",
+ c: ["Java'da int a = 17 / 5; ifadesinden sonra a değişkeninin değeri nedir?", ["3", "3.4", "2"], 0, "Tamsayı bölmesinde küsurat atılır: 17/5 = 3."]}
+],
+cards: [
+["Java'yı geliştiren", "Sun Microsystems, James Gosling (1995); bugün Oracle."],
+["Platform bağımsızlık", "Bytecode + her sistemde JVM: Write Once, Run Anywhere."],
+["JVM", "Bytecode'u çalıştıran Java sanal makinesi."],
+["JRE", "JVM + kütüphaneler; programı çalıştırmak için."],
+["JDK", "JRE + javac vb. geliştirme araçları; program yazmak için."],
+["javac", "Java derleyicisi: .java → .class (bytecode)."],
+["main imzası", "<code>public static void main(String[] args)</code>"],
+["8 ilkel tür", "byte, short, int, long, float, double, char, boolean."],
+["String", "İlkel değil, sınıf (referans türü)."],
+["Değişken adı kuralı", "Rakamla başlamaz, boşluk ve anahtar sözcük olamaz; harf, _ veya $ ile başlar."],
+["7 % 3", "1 (kalan). 7 / 3 = 2 (tamsayı bölmesi)."]
+],
+quiz: [
+["Java kaynak kodunu bytecode'a dönüştüren araç hangisidir?", ["javac", "java", "JVM", "javadoc", "jar"], 0, "javac derleyicidir; java komutu çalıştırır."],
+["Java'nın platform bağımsızlığını sağlayan temel bileşen hangisidir?", ["JVM", "javac", "IDE", "Çöp toplayıcı", "API belgesi"], 0, "Her platformdaki JVM aynı bytecode'u çalıştırır."],
+["Aşağıdakilerden hangisi Java'da ilkel (primitive) veri türü değildir?", ["String", "int", "char", "boolean", "double"], 0, "String bir sınıftır."],
+["Aşağıdakilerden hangisi geçerli bir Java değişken adıdır?", ["_toplam", "2sayi", "ogrenci no", "class", "int"], 0, "Rakamla başlayamaz, boşluk içeremez, anahtar sözcük olamaz."],
+["Java'da char veri türü bellekte kaç bayt yer kaplar?", ["2", "1", "4", "8", "16"], 0, "Unicode desteği için char 2 bayttır."],
+["int x = 10; int y = x++ + 5; ifadelerinden sonra x ve y değerleri nedir?", ["x = 11, y = 15", "x = 10, y = 15", "x = 11, y = 16", "x = 10, y = 16", "x = 15, y = 11"], 0, "x++ önce 10 değerini kullanır, sonra x 11 olur."],
+["(int) 9.7 ifadesinin sonucu nedir?", ["9", "10", "9.7", "0", "Derleme hatası"], 0, "Cast işlemi küsuratı keser, yuvarlamaz."],
+["Yalnızca Java programlarını çalıştırmak isteyen bir kullanıcının bilgisayarında en az hangisi kurulu olmalıdır?", ["JRE", "JDK", "NetBeans", "javac", "Eclipse"], 0, "Çalıştırmak için JRE yeterlidir."],
+["Java'da /** ... */ biçimindeki yorumun amacı nedir?", ["Javadoc belgesi üretmek", "Kodu derlemek", "Değişken tanımlamak", "Hata yakalamak", "Paket içe aktarmak"], 0, "javadoc aracı bu yorumlardan belge üretir."]
+]
+},
+{
+title: "Java'da Temel Programlama Deyimleri", freq: 3,
+hook: "Bir program yalnızca alt alta komutlardan oluşsaydı hiçbir karar veremez, hiçbir işi tekrar edemezdi. “Eğer” ve “tekrarla” deyimleri programa beyin ve kas verir.",
+focus: ["Karar yapıları: if, if-else, else-if merdiveni, iç içe if, switch-case (break, default)", "Koşul operatörü (?:)", "Döngüler: for, while, do-while ve farkları; geliştirilmiş for (for-each)", "break ve continue deyimleri", "Diziler: tanımlama, length, indeksin 0'dan başlaması, iki boyutlu diziler", "Scanner ile klavyeden veri okuma"],
+lessons: [
+{h: "if, else ve switch", t: "**if** koşulu **true** ise bloğu çalıştırır; **else** koşul false ise çalışır. Birden çok koşul için **else if** merdiveni kurulur:\n\n<pre class=\"code\">int not = 72;\nif (not &gt;= 85) System.out.println(\"AA\");\nelse if (not &gt;= 70) System.out.println(\"BB\");\nelse System.out.println(\"Kaldı\");</pre>\n\nÇıktı **BB**'dir: ilk doğru koşul çalışır, gerisine bakılmaz.\n\n**switch** tek bir değişkenin değerine göre dallanır (int, char, String, enum). Her **case** sonunda **break** konmazsa çalışma bir sonraki case'e **düşer (fall-through)**. Hiçbir case uymazsa **default** çalışır.\n\n**Koşul (üçlü) operatörü**: <code>koşul ? değer1 : değer2</code>. Örn. <code>String s = (x % 2 == 0) ? \"çift\" : \"tek\";</code>",
+ ex: "int g = 2; switch (g) { case 1: System.out.print(\"A\"); case 2: System.out.print(\"B\"); case 3: System.out.print(\"C\"); break; default: System.out.print(\"D\"); } çıktısı BC olur: case 2'de break olmadığı için case 3'e düşer, orada break ile çıkar.",
+ tip: "Kod çıktısı sorularında switch'te break olup olmadığına mutlaka bak.",
+ c: ["switch yapısında case bloklarının sonuna break yazılmazsa ne olur?", ["Sonraki case bloğu da çalışır", "Derleme hatası oluşur", "Program sonsuz döngüye girer"], 0, "Buna fall-through (düşme) denir."]},
+{h: "Döngüler", t: "**for** döngüsü tekrar sayısı **belli** olduğunda kullanılır: başlangıç; koşul; artırım.\n\n<pre class=\"code\">for (int i = 1; i &lt;= 5; i++) {\n  System.out.print(i + \" \");\n}  // 1 2 3 4 5</pre>\n\n**while** koşul doğru olduğu sürece döner; koşul **başta** denetlenir, bu yüzden hiç çalışmayabilir. **do-while** koşulu **sonda** denetler; bu yüzden gövde **en az bir kez** mutlaka çalışır.\n\n**break** döngüyü tamamen sonlandırır; **continue** o turun kalanını atlayıp bir sonraki tura geçer. Koşulu hiç false olmayan döngü **sonsuz döngüdür** (<code>while(true)</code>).",
+ d: {type: "cols", cols: [{h: "for", items: ["tekrar sayısı belli", "sayaç içinde"]}, {h: "while", items: ["koşul başta", "0 kez çalışabilir"]}, {h: "do-while", items: ["koşul sonda", "en az 1 kez çalışır"]}]},
+ ex: "int i = 10; do { System.out.print(i); i++; } while (i &lt; 5); kodu 10 yazdırır; çünkü koşul yanlış olsa da gövde bir kez çalışır. Aynı kod while ile yazılsaydı hiçbir şey yazdırmazdı.",
+ c: ["Koşulu döngü gövdesinden sonra denetlenen, bu nedenle en az bir kez çalışan döngü hangisidir?", ["do-while", "while", "for"], 0, "do-while koşulu sonda kontrol eder."]},
+{h: "Diziler", t: "**Dizi (array)**, aynı türden birden çok değeri tek bir ad altında tutan yapıdır. Boyutu oluşturulduktan sonra **değişmez**.\n\n<pre class=\"code\">int[] notlar = new int[5];      // 5 elemanlı, hepsi 0\nint[] puan = {70, 85, 90};     // ilk değerle\nSystem.out.println(puan[0]);   // 70\nSystem.out.println(puan.length); // 3</pre>\n\nİndeks **0'dan başlar**, son eleman **length - 1**'dedir. Sınır dışına erişim **ArrayIndexOutOfBoundsException** fırlatır. Varsayılan değerler: sayısal 0, boolean false, nesne null. Dikkat: dizide **length** bir **özelliktir** (parantez yok); String'de ise **length()** bir **metottur**.\n\n**İki boyutlu dizi**: <code>int[][] m = new int[3][4];</code> (3 satır, 4 sütun). **for-each**: <code>for (int p : puan) toplam += p;</code> dizinin her elemanını sırayla dolaşır.",
+ d: {type: "bars", items: [["[0]", 70, "ilk"], ["[1]", 85, ""], ["[2]", 90, "son: length-1"]], note: "puan dizisi: indeks 0'dan başlar, length = 3"},
+ c: ["int[] a = new int[10]; ile tanımlanan dizinin son elemanının indeksi nedir?", ["9", "10", "11"], 0, "İndeks 0'dan başladığı için son indeks length-1 = 9."]},
+{h: "Scanner ile giriş", t: "Klavyeden veri okumak için **java.util** paketindeki **Scanner** sınıfı kullanılır:\n\n<pre class=\"code\">import java.util.Scanner;\n...\nScanner oku = new Scanner(System.in);\nSystem.out.print(\"Yaş: \");\nint yas = oku.nextInt();\nString ad = oku.next();       // tek kelime\nString satir = oku.nextLine(); // tüm satır\ndouble d = oku.nextDouble();</pre>\n\n**import** deyimi başka paketteki sınıfı kullanmayı sağlar. **java.lang** paketi (String, Math, System) **otomatik** içe aktarılır, import gerekmez.\n\n**Math** sınıfı yararlı statik metotlar sunar: <code>Math.sqrt(16)</code> = 4.0, <code>Math.pow(2, 3)</code> = 8.0, <code>Math.max(a, b)</code>, <code>Math.abs(-5)</code> = 5, <code>Math.random()</code> 0 ile 1 arası.",
+ tip: "java.lang otomatik gelir; Scanner için import java.util.Scanner gerekir.",
+ c: ["Hangi paket Java programlarına otomatik olarak dahil edilir, import gerektirmez?", ["java.lang", "java.util", "java.io"], 0, "String, Math, System java.lang'dadır."]}
+],
+cards: [
+["else-if merdiveni", "İlk doğru koşul çalışır, kalanlar atlanır."],
+["switch'te break yoksa", "Sonraki case'e düşer (fall-through)."],
+["default", "switch'te hiçbir case uymadığında çalışan blok."],
+["Üçlü operatör", "<code>koşul ? a : b</code>"],
+["do-while", "Koşul sonda; gövde en az bir kez çalışır."],
+["while", "Koşul başta; hiç çalışmayabilir."],
+["break / continue", "break döngüden çıkar; continue o turu atlar."],
+["Dizi indeksi", "0'dan başlar; son eleman length-1."],
+["length vs length()", "Dizide özellik (<code>a.length</code>), String'de metot (<code>s.length()</code>)."],
+["Scanner", "java.util paketinde; klavyeden okuma (nextInt, nextLine)."]
+],
+quiz: [
+["for (int i = 0; i &lt; 10; i += 3) System.out.print(i); kodunun çıktısı nedir?", ["0369", "036912", "0123456789", "3691", "03"], 0, "i: 0, 3, 6, 9 değerlerini alır; 12 koşulu sağlamaz."],
+["int s = 0; for (int i = 1; i &lt;= 4; i++) s += i; ifadelerinden sonra s kaçtır?", ["10", "4", "6", "15", "0"], 0, "1+2+3+4 = 10."],
+["Dizinin sınırları dışında bir indekse erişilmeye çalışıldığında hangi kural dışı durum oluşur?", ["ArrayIndexOutOfBoundsException", "NullPointerException", "ArithmeticException", "IOException", "ClassCastException"], 0, "Geçersiz indeks bu hatayı fırlatır."],
+["Bir döngüde o turdaki kalan deyimleri atlayıp bir sonraki tura geçmeyi sağlayan deyim hangisidir?", ["continue", "break", "return", "exit", "default"], 0, "continue o turu atlar, döngü devam eder."],
+["int x = 7; String s = (x &gt; 5) ? \"büyük\" : \"küçük\"; ifadesinden sonra s nedir?", ["büyük", "küçük", "true", "7", "Derleme hatası"], 0, "Koşul doğru olduğu için ilk değer atanır."],
+["int[][] m = new int[3][5]; dizisinde toplam kaç eleman vardır?", ["15", "8", "3", "5", "24"], 0, "3 satır × 5 sütun = 15 eleman."],
+["Math.pow(2, 4) ifadesinin sonucu nedir?", ["16.0", "8.0", "6.0", "2.0", "4.0"], 0, "2 üzeri 4 = 16; pow double döndürür."],
+["Aşağıdakilerden hangisi switch deyiminde kullanılamayan bir türdür?", ["double", "int", "char", "String", "enum"], 0, "Ondalıklı türler switch'te kullanılamaz."],
+["int i = 0; while (i &lt; 3) { i++; } System.out.print(i); kodunun çıktısı nedir?", ["3", "2", "0", "4", "Sonsuz döngü"], 0, "i 3 olunca koşul yanlış olur ve 3 yazdırılır."]
+]
+},
+{
+title: "Java'da Sınıf Tanımlama", freq: 3,
+hook: "Şimdiye kadar Java'nın hazır sınıflarını (String, Scanner) kullandın. Bu ünitede kendi kalıbını çiziyorsun: kendi Öğrenci'n, kendi Hesap'ın.",
+focus: ["Sınıf tanımı: alanlar (field), metotlar, nesne oluşturma (new) ve nokta operatörü", "Metot yapısı: erişim belirleyici, dönüş türü, parametre, return", "Kurucu (constructor): sınıfla aynı ad, dönüş türü yok, varsayılan kurucu", "this anahtar sözcüğü", "Metot aşırı yükleme (overloading)", "static üyeler, final sabitler, paketler ve erişim belirleyicileri (public, private, protected, varsayılan)"],
+lessons: [
+{h: "Sınıf yazmak ve nesne üretmek", t: "<pre class=\"code\">public class Ogrenci {\n  String ad;          // alan (nitelik)\n  double ortalama;\n  void bilgiYaz() {   // metot (davranış)\n    System.out.println(ad + \" - \" + ortalama);\n  }\n}\n// başka bir sınıfta:\nOgrenci o1 = new Ogrenci();\no1.ad = \"Ayşe\";\no1.ortalama = 3.2;\no1.bilgiYaz();</pre>\n\n**new** işleci bellekte (heap) nesne için yer ayırır ve bir **referans** döndürür. o1 nesnenin kendisi değil, nesneyi **gösteren referans değişkendir**. Üyelere **nokta (.) operatörüyle** erişilir. Hiçbir nesneyi göstermeyen referansın değeri **null**'dır; null üzerinden metot çağırmak **NullPointerException** verir.\n\n**Metot yapısı**: <code>erisim donusTuru ad(parametreler) { gövde }</code>. Değer döndüren metot **return** kullanır; döndürmeyen metodun türü **void**'dir. Çağrılırken gönderilen değerlere **argüman**, metot tanımındaki değişkenlere **parametre** denir.",
+ c: ["Java'da bellekte nesne için yer ayıran anahtar sözcük hangisidir?", ["new", "class", "this"], 0, "new nesneyi oluşturur ve referansını döndürür."]},
+{h: "Kurucu (constructor)", t: "**Kurucu**, nesne oluşturulurken **otomatik çalışan** ve nesnenin başlangıç değerlerini atayan özel metottur. Kuralları: **adı sınıf adıyla aynıdır**, **dönüş türü yoktur (void bile yazılmaz)**, new ile çağrılır.\n\n<pre class=\"code\">public class Hesap {\n  private String sahip;\n  private double bakiye;\n  public Hesap(String sahip, double bakiye) {\n    this.sahip = sahip;\n    this.bakiye = bakiye;\n  }\n  public Hesap(String sahip) {\n    this(sahip, 0);   // diğer kurucuyu çağır\n  }\n}</pre>\n\nSınıfa hiç kurucu yazılmazsa derleyici parametresiz bir **varsayılan kurucu (default constructor)** ekler. Ancak parametreli bir kurucu yazarsan varsayılan kurucu **artık eklenmez**; <code>new Hesap()</code> hata verir.\n\n**this**: o anki nesneyi gösteren referanstır. Parametre adı alan adıyla aynı olduğunda **this.alan** ile ayırt edilir; **this(...)** ise aynı sınıfın başka kurucusunu çağırır (ilk satırda olmalı).",
+ tip: "Kurucunun dönüş türü yoktur; void yazarsan artık kurucu değil, sıradan bir metot olur.",
+ c: ["Kurucu metotlarla ilgili aşağıdakilerden hangisi doğrudur?", ["Adı sınıf adıyla aynıdır ve dönüş türü yoktur", "Dönüş türü her zaman void olmalıdır", "Her sınıfta en fazla bir tane olabilir"], 0, "Kurucular aşırı yüklenebilir, dönüş türü yazılmaz."]},
+{h: "Aşırı yükleme (overloading)", t: "**Metot aşırı yükleme**, aynı sınıfta **aynı adlı** ama **parametre listesi farklı** (sayı, tür veya sıra) birden çok metot tanımlamaktır. Hangi metodun çalışacağına **derleme zamanında** argümanlara bakılarak karar verilir (**statik çok biçimlilik**).\n\n<pre class=\"code\">int topla(int a, int b) { return a + b; }\ndouble topla(double a, double b) { return a + b; }\nint topla(int a, int b, int c) { return a + b + c; }</pre>\n\nYalnızca **dönüş türünün farklı olması aşırı yükleme için yetmez**; derleme hatası verir. Kurucular da aşırı yüklenebilir (yukarıdaki Hesap örneği).\n\n**Metot imzası (signature)** = metot adı + parametre listesi. Dönüş türü imzaya dahil değildir.",
+ d: {type: "hub", c: "topla(...)", items: ["topla(int, int)", "topla(double, double)", "topla(int, int, int)"]},
+ c: ["Aşağıdakilerden hangisi metot aşırı yüklemesi için tek başına yeterli değildir?", ["Yalnızca dönüş türünün farklı olması", "Parametre sayısının farklı olması", "Parametre türlerinin farklı olması"], 0, "Dönüş türü imzanın parçası değildir."]},
+{h: "static, final, paketler, erişim", t: "**static** üye **sınıfa** aittir, nesnelere değil; tüm nesneler tek bir kopyayı paylaşır. Nesne oluşturmadan <code>SinifAdi.uye</code> biçiminde kullanılır (Math.sqrt gibi). Static metot içinden static olmayan üyelere doğrudan erişilemez ve **this** kullanılamaz.\n\n<pre class=\"code\">class Ogrenci {\n  static int sayac = 0;   // tüm nesneler ortak\n  Ogrenci() { sayac++; }\n}</pre>\n\n**final**: değişkende **sabit** (değeri değiştirilemez), metotta **geçersiz kılınamaz**, sınıfta **kalıtılamaz** anlamına gelir. Örn. <code>static final double KDV = 0.20;</code>\n\n**Paket (package)** ilişkili sınıfları gruplayan klasör yapısıdır (java.util, java.io). **Erişim belirleyiciler**:\n\n<div class=\"tbl\"><table><tr><th></th><th>Aynı sınıf</th><th>Aynı paket</th><th>Alt sınıf</th><th>Her yer</th></tr><tr><td>public</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>protected</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>varsayılan</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>private</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr></table></div>",
+ tip: "Belirleyici yazılmazsa varsayılan (package-private) erişim geçerlidir: yalnızca aynı paket.",
+ c: ["Bir sınıfın tüm nesneleri tarafından ortak paylaşılan tek kopyalı alan hangi sözcükle tanımlanır?", ["static", "final", "private"], 0, "static alanlar sınıfa aittir."]}
+],
+cards: [
+["new", "Nesne için bellekte yer ayırır, referans döndürür."],
+["null", "Hiçbir nesneyi göstermeyen referans; üzerinden çağrı NullPointerException."],
+["Kurucu", "Sınıfla aynı ad, dönüş türü yok, nesne oluşurken çalışır."],
+["Varsayılan kurucu", "Hiç kurucu yazılmazsa derleyicinin eklediği parametresiz kurucu."],
+["this", "O anki nesnenin referansı; this(...) başka kurucuyu çağırır."],
+["Aşırı yükleme", "Aynı ad, farklı parametre listesi; derleme zamanında seçilir."],
+["Metot imzası", "Ad + parametre listesi (dönüş türü dahil değil)."],
+["static", "Sınıfa ait, tüm nesnelerce paylaşılan üye."],
+["final", "Değişken: sabit; metot: geçersiz kılınamaz; sınıf: kalıtılamaz."],
+["Varsayılan erişim", "Belirleyici yoksa yalnızca aynı paketten erişilir."],
+["protected", "Aynı paket + alt sınıflar erişebilir."]
+],
+quiz: [
+["Aşağıdakilerden hangisi kurucu (constructor) metodun özelliklerinden biri değildir?", ["Dönüş türü void olarak yazılır", "Adı sınıf adıyla aynıdır", "Nesne oluşturulurken çalışır", "Aşırı yüklenebilir", "new ile birlikte çağrılır"], 0, "Kurucuda dönüş türü hiç yazılmaz."],
+["Bir metot içinde parametre adı ile alan adı aynı olduğunda alanı belirtmek için hangi anahtar sözcük kullanılır?", ["this", "super", "static", "new", "final"], 0, "this.alan nesnenin alanını gösterir."],
+["Yalnızca aynı paketteki sınıflar ile alt sınıfların erişebildiği erişim belirleyici hangisidir?", ["protected", "private", "public", "static", "final"], 0, "protected: paket + alt sınıf."],
+["Değeri bir kez atandıktan sonra değiştirilemeyen sabit tanımlamak için hangi sözcük kullanılır?", ["final", "static", "const", "private", "void"], 0, "Java'da sabitler final ile tanımlanır."],
+["class A { A(int x) { } } sınıfı için new A() ifadesi neden hata verir?", ["Parametreli kurucu yazıldığı için varsayılan kurucu eklenmez", "A sınıfı soyut olduğu için", "Kurucu private olduğu için", "x değişkeni kullanılmadığı için", "new yanlış kullanıldığı için"], 0, "Herhangi bir kurucu yazılırsa derleyici varsayılan kurucuyu eklemez."],
+["Aynı sınıfta aynı adlı ancak farklı parametre listesine sahip metotlar tanımlamaya ne denir?", ["Aşırı yükleme (overloading)", "Geçersiz kılma (overriding)", "Kalıtım", "Sarmalama", "Soyutlama"], 0, "Overloading derleme zamanında çözülür."],
+["Static bir metot içinde aşağıdakilerden hangisi doğrudan kullanılamaz?", ["this anahtar sözcüğü", "Static değişkenler", "Yerel değişkenler", "Parametreler", "Diğer static metotlar"], 0, "Static bağlamda o anki nesne olmadığı için this yoktur."],
+["Ogrenci o; o.bilgiYaz(); kodunda o değişkenine new ile nesne atanmamış bir alan ise çalışma zamanında hangi hata oluşur?", ["NullPointerException", "ArithmeticException", "ArrayIndexOutOfBoundsException", "ClassNotFoundException", "NumberFormatException"], 0, "null referans üzerinden metot çağrısı NullPointerException verir."],
+["Metot tanımında yer alan değişkenlere ne ad verilir?", ["Parametre", "Argüman", "Alan", "Sabit", "Kurucu"], 0, "Çağrıda gönderilen değerler argüman, tanımdakiler parametredir."]
+]
+},
+{
+title: "Java'da Sarmalama, Kalıtım ve Çok Biçimlilik", freq: 2,
+hook: "Bir banka hesabının bakiyesini herkes doğrudan değiştirebilseydi ne olurdu? Sarmalama kasayı kilitler. Kalıtım ise “Vadesiz Hesap” ile “Vadeli Hesap”a ortak özellikleri tekrar yazmadan verir.",
+focus: ["Sarmalama: private alanlar, getter ve setter metotları, doğrulama", "Kalıtım: extends, üst sınıf (superclass) ve alt sınıf (subclass), tek kalıtım", "super anahtar sözcüğü ve kurucu zinciri", "Geçersiz kılma (overriding), @Override", "Object sınıfı (toString, equals)", "Çok biçimlilik: üst sınıf referansıyla alt sınıf nesnesi, dinamik bağlama, instanceof"],
+lessons: [
+{h: "Sarmalama: get ve set", t: "Sarmalamada alanlar **private** yapılır, dışarıya kontrollü erişim için **public get (okuyucu, accessor)** ve **set (değiştirici, mutator)** metotları sunulur. Böylece geçersiz değerler engellenebilir.\n\n<pre class=\"code\">public class Hesap {\n  private double bakiye;\n  public double getBakiye() { return bakiye; }\n  public void setBakiye(double b) {\n    if (b &gt;= 0) bakiye = b;   // doğrulama\n  }\n}</pre>\n\nArtık <code>h.bakiye = -500;</code> yazılamaz (derleme hatası); değer yalnızca setBakiye ile, kurala uygunsa değişir. Yararları: **veri bütünlüğü**, **iç yapıyı değiştirme özgürlüğü** (dışarıdaki kod etkilenmez), **salt okunur** alanlar (yalnızca get yazarak).",
+ d: {type: "layers", items: ["dış dünya: h.setBakiye(100) / h.getBakiye()", "public get / set metotları (kapı + bekçi)", "private double bakiye (kasa)"], note: "Veriye yalnızca metotlardan ulaşılır"},
+ c: ["Sarmalamada bir alanın değerini okumak için yazılan metotlara ne ad verilir?", ["get (accessor) metotları", "set (mutator) metotları", "Kurucu metotlar"], 0, "get okur, set değiştirir."]},
+{h: "Kalıtım: extends ve super", t: "Kalıtımda yeni sınıf (**alt sınıf, subclass, türetilmiş sınıf**) var olan sınıfın (**üst sınıf, superclass, temel sınıf**) alanlarını ve metotlarını devralır. Java'da **extends** sözcüğü kullanılır:\n\n<pre class=\"code\">class Calisan {\n  protected String ad;\n  protected double maas;\n  Calisan(String ad, double maas) { this.ad = ad; this.maas = maas; }\n  double ucret() { return maas; }\n}\nclass Yonetici extends Calisan {\n  double prim;\n  Yonetici(String ad, double maas, double prim) {\n    super(ad, maas);   // üst sınıf kurucusu\n    this.prim = prim;\n  }\n}</pre>\n\nJava sınıflarda **tek kalıtımı** destekler: bir sınıf yalnızca **bir** sınıfı extends edebilir (birden çok arayüzü ise implements edebilir). **private** üyeler kalıtılmaz (doğrudan erişilemez). **Kurucular kalıtılmaz**; alt sınıf kurucusu ilk satırda **super(...)** ile üst kurucuyu çağırır, yazılmazsa derleyici **super()** ekler. Nesne oluşurken önce **üst sınıfın** kurucusu çalışır.\n\nTüm Java sınıflarının en tepesinde **java.lang.Object** sınıfı vardır.",
+ d: {type: "tree", root: "Object", kids: ["Calisan", "Yonetici extends Calisan", "Muhendis extends Calisan"]},
+ tip: "Kod çıktısı sorusunda kurucu sırası: önce en üst sınıf, sonra aşağıya doğru.",
+ c: ["Java'da bir sınıfın başka bir sınıftan kalıtım alması için hangi sözcük kullanılır?", ["extends", "implements", "inherits"], 0, "Sınıf kalıtımında extends, arayüzde implements."]},
+{h: "Geçersiz kılma (overriding)", t: "**Geçersiz kılma / ezme (overriding)**, alt sınıfın üst sınıftan aldığı bir metodu **aynı imza ve dönüş türüyle** yeniden yazmasıdır. Metodun üstüne **@Override** notu yazmak derleyicinin imzayı denetlemesini sağlar.\n\n<pre class=\"code\">class Yonetici extends Calisan {\n  @Override\n  double ucret() { return super.ucret() + prim; }\n}</pre>\n\n**super.metot()** üst sınıftaki orijinal sürümü çağırır. Kurallar: erişim düzeyi **daraltılamaz** (public metot protected yapılamaz); **final**, **static** ve **private** metotlar geçersiz kılınamaz.\n\nObject'ten gelen ve sık ezilen metotlar: **toString()** (nesnenin metin karşılığı, println otomatik çağırır), **equals()** (içerik karşılaştırma). Dikkat: **==** referansları (aynı nesne mi?), **equals** içeriği karşılaştırır.",
+ d: {type: "cols", cols: [{h: "Overloading (aşırı yükleme)", items: ["aynı sınıf", "aynı ad, farklı parametre", "derleme zamanı", "statik bağlama"]}, {h: "Overriding (geçersiz kılma)", items: ["üst/alt sınıf", "aynı imza", "çalışma zamanı", "dinamik bağlama"]}], sep: "≠"},
+ c: ["Alt sınıfın, üst sınıftaki bir metodu aynı imzayla yeniden tanımlamasına ne denir?", ["Geçersiz kılma (overriding)", "Aşırı yükleme (overloading)", "Örnekleme"], 0, "Overriding kalıtım gerektirir."]},
+{h: "Çok biçimlilik", t: "Çok biçimlilikte bir **üst sınıf referansı**, alt sınıf nesnelerini gösterebilir. Çağrılan metodun hangi sürümünün çalışacağına **çalışma zamanında**, referansın değil **nesnenin gerçek türüne** bakılarak karar verilir: **dinamik bağlama (dynamic binding / late binding)**.\n\n<pre class=\"code\">Calisan[] liste = {\n  new Calisan(\"Ali\", 30000),\n  new Yonetici(\"Ece\", 50000, 10000)\n};\nfor (Calisan c : liste)\n  System.out.println(c.ucret());  // 30000.0  60000.0</pre>\n\nc'nin türü Calisan olsa da ikinci nesne Yonetici olduğu için **Yonetici'nin ucret()** metodu çalışır. Böylece yeni çalışan türleri eklendiğinde döngü kodu değişmez.\n\n**Yukarı çevirme (upcasting)** otomatiktir: <code>Calisan c = new Yonetici(...)</code>. **Aşağı çevirme (downcasting)** açık cast ister: <code>Yonetici y = (Yonetici) c;</code> Yanlış türe çevirmek **ClassCastException** verir; önce **instanceof** ile denetlenir: <code>if (c instanceof Yonetici)</code>.",
+ tip: "Referans türü hangi metotların çağrılabileceğini, nesne türü hangi sürümün çalışacağını belirler.",
+ c: ["Üst sınıf referansıyla çağrılan geçersiz kılınmış bir metodun hangi sürümünün çalışacağına ne zaman karar verilir?", ["Çalışma zamanında, nesnenin gerçek türüne göre", "Derleme zamanında, referansın türüne göre", "Program yüklenirken rastgele"], 0, "Buna dinamik bağlama denir."]}
+],
+cards: [
+["Sarmalamanın uygulanışı", "Alanlar private, erişim public get/set ile."],
+["Getter / setter", "get okur (accessor), set değiştirir (mutator)."],
+["extends", "Sınıf kalıtımı; Java'da yalnızca tek üst sınıf."],
+["super(...)", "Alt sınıf kurucusunun ilk satırında üst kurucuyu çağırır."],
+["super.metot()", "Üst sınıftaki orijinal metodu çağırır."],
+["Kalıtılmayanlar", "private üyeler (doğrudan erişilemez) ve kurucular."],
+["Object", "Tüm Java sınıflarının en üst atası."],
+["@Override", "Geçersiz kılınan metodu işaretler; derleyici imzayı denetler."],
+["== ile equals", "== referansı, equals içeriği karşılaştırır."],
+["Dinamik bağlama", "Çalıştırılacak sürüm çalışma zamanında nesnenin gerçek türüne göre seçilir."],
+["instanceof", "Nesnenin belirli bir türden olup olmadığını denetler."]
+],
+quiz: [
+["Java'da bir sınıf aynı anda kaç sınıftan doğrudan kalıtım alabilir?", ["1", "2", "Sınırsız", "0", "Arayüz sayısı kadar"], 0, "Java sınıflarda tek kalıtımı destekler."],
+["Tüm Java sınıflarının doğrudan ya da dolaylı olarak kalıtım aldığı sınıf hangisidir?", ["Object", "Class", "System", "String", "Main"], 0, "java.lang.Object en üst sınıftır."],
+["Alt sınıf kurucusunda üst sınıfın kurucusunu çağırmak için ne kullanılır?", ["super(...)", "this(...)", "extends(...)", "parent(...)", "base(...)"], 0, "super(...) ilk satırda olmalıdır."],
+["Aşağıdakilerden hangisi geçersiz kılınamaz (override edilemez)?", ["final metot", "public metot", "protected metot", "toString metodu", "Soyut metot"], 0, "final metotlar ezilemez."],
+["Calisan c = new Yonetici(); c.ucret(); çağrısında Yonetici ucret() metodunu geçersiz kılmışsa hangi sürüm çalışır?", ["Yonetici sınıfındaki", "Calisan sınıfındaki", "Object sınıfındaki", "İkisi de sırayla", "Derleme hatası oluşur"], 0, "Dinamik bağlama nesnenin gerçek türünü kullanır."],
+["İki String nesnesinin içeriğinin aynı olup olmadığını denetlemek için hangisi kullanılmalıdır?", ["equals()", "==", "=", "compareRef()", "instanceof"], 0, "== referansları karşılaştırır."],
+["Bir nesnenin belirli bir sınıfın örneği olup olmadığını denetleyen işleç hangisidir?", ["instanceof", "typeof", "equals", "getClass", "super"], 0, "c instanceof Yonetici true/false döndürür."],
+["class A { A() { System.out.print(\"A\"); } } class B extends A { B() { System.out.print(\"B\"); } } için new B() çıktısı nedir?", ["AB", "BA", "B", "A", "Derleme hatası"], 0, "Önce üst sınıf kurucusu (A), sonra alt sınıf (B) çalışır."],
+["Sarmalama ilkesine uygun bir sınıfta alanlar genellikle hangi erişim belirleyiciyle tanımlanır?", ["private", "public", "protected", "static", "Varsayılan"], 0, "Alanlar private, metotlar public olur."]
+]
+},
+{
+title: "Java'da Soyut Sınıflar ve Arayüzler", freq: 2,
+hook: "“Şekil çiz” dendiğinde neyi çizersin? Şekil tek başına somut değildir; ama her şeklin bir alanı olduğunu bilirsin. Soyut sınıflar ve arayüzler “ne yapılacağını” söyler, “nasıl”ını alt sınıflara bırakır.",
+focus: ["abstract sınıf: nesnesi oluşturulamaz, soyut ve somut metot içerebilir, alanları ve kurucusu olabilir", "abstract metot: gövdesiz; alt sınıf geçersiz kılmak zorunda", "interface: implements, sözleşme; metotlar varsayılan olarak public abstract, alanlar public static final", "Bir sınıfın birden çok arayüzü uygulayabilmesi (çoklu kalıtıma alternatif)", "Java 8 ile default ve static arayüz metotları", "Soyut sınıf ile arayüz karşılaştırması"],
+lessons: [
+{h: "Soyut sınıf", t: "**abstract** ile tanımlanan sınıfa **soyut sınıf** denir. Soyut sınıftan **new ile nesne oluşturulamaz**; yalnızca kalıtım için temel olarak kullanılır.\n\n<pre class=\"code\">abstract class Sekil {\n  String renk;\n  abstract double alan();      // gövdesiz\n  void yaz() {                 // somut metot\n    System.out.println(renk + \" alan: \" + alan());\n  }\n}\nclass Daire extends Sekil {\n  double r;\n  Daire(double r) { this.r = r; }\n  double alan() { return Math.PI * r * r; }\n}</pre>\n\n**Soyut metot** gövdesizdir, noktalı virgülle biter. Bir sınıfta **tek bir soyut metot** bile varsa sınıf **abstract** olmak zorundadır. Soyut sınıftan türeyen somut sınıf, **tüm soyut metotları geçersiz kılmak zorundadır**; kılmazsa kendisi de abstract olmalıdır.\n\nSoyut sınıf **alan**, **kurucu** ve **gövdeli metot** da içerebilir. Nesnesi oluşturulamasa da referans türü olarak kullanılabilir: <code>Sekil s = new Daire(2);</code>",
+ d: {type: "tree", root: "abstract Sekil: alan()", kids: ["Daire: πr²", "Dikdortgen: a·b", "Ucgen: a·h/2"]},
+ c: ["Soyut (abstract) bir sınıf için aşağıdakilerden hangisi doğrudur?", ["new ile doğrudan nesnesi oluşturulamaz", "Hiç somut metot içeremez", "Kurucusu olamaz"], 0, "Soyut sınıf somut metot ve kurucu içerebilir ama örneklenemez."]},
+{h: "Arayüz (interface)", t: "**Arayüz**, bir sınıfın **ne yapabileceğini** belirleyen bir **sözleşmedir**. interface sözcüğüyle tanımlanır, sınıflar **implements** ile uygular.\n\n<pre class=\"code\">interface Odenebilir {\n  double KDV = 0.20;        // public static final\n  double tutar();           // public abstract\n}\nclass Fatura implements Odenebilir {\n  double net;\n  public double tutar() { return net * (1 + KDV); }\n}</pre>\n\nArayüzdeki metotlar varsayılan olarak **public abstract**, alanlar ise **public static final** (sabit) kabul edilir. Arayüzün **kurucusu yoktur** ve nesnesi oluşturulamaz. Uygulayan sınıf metotları **public** olarak yazmak zorundadır.\n\nEn önemli özellik: bir sınıf **birden çok arayüzü** aynı anda uygulayabilir: <code>class Akilli extends Telefon implements Kamera, GPS, MuzikCalar</code>. Bu, Java'da sınıflarda olmayan **çoklu kalıtımın** yerini tutar. Arayüzler de birbirinden **extends** ile türeyebilir.",
+ tip: "Önce extends, sonra implements yazılır. Sınıf → sınıf: extends; sınıf → arayüz: implements; arayüz → arayüz: extends.",
+ c: ["Arayüzde tanımlanan bir alan varsayılan olarak hangi niteliklere sahiptir?", ["public static final", "private", "protected abstract"], 0, "Arayüz alanları sabittir."]},
+{h: "Java 8 sonrası: default ve static", t: "Java 8 ile arayüzlere **gövdeli** metotlar eklenebildi:\n\n**default metot**: Arayüzde gövdesiyle yazılır; uygulayan sınıf isterse geçersiz kılar, istemezse hazır sürümü kullanır. Böylece var olan bir arayüze yeni metot eklemek, onu uygulayan eski sınıfları bozmaz.\n\n**static metot**: Arayüz adıyla çağrılır (<code>Odenebilir.yuvarla(x)</code>); uygulayan sınıflara kalıtılmaz.\n\nJava 9'dan itibaren arayüzlerde yardımcı **private** metotlar da yazılabilir.\n\n**İşlevsel arayüz (functional interface)**: Yalnızca **tek soyut metodu** olan arayüzdür (Runnable, Comparator gibi); **lambda ifadeleriyle** kısaca uygulanabilir: <code>Runnable r = () -&gt; System.out.println(\"çalıştı\");</code>",
+ c: ["Java 8 ile arayüzlere eklenen, gövdesi olan ve uygulayan sınıfın geçersiz kılması zorunlu olmayan metot türü hangisidir?", ["default metot", "abstract metot", "final metot"], 0, "default metotlar hazır bir sürüm sunar."]},
+{h: "Soyut sınıf mı, arayüz mü?", t: "<div class=\"tbl\"><table><tr><th></th><th>Soyut sınıf</th><th>Arayüz</th></tr><tr><td>Anahtar sözcük</td><td>abstract class / extends</td><td>interface / implements</td></tr><tr><td>Kalıtım sayısı</td><td>tek</td><td>birden çok</td></tr><tr><td>Alanlar</td><td>her türlü (örnek alanları)</td><td>yalnızca public static final sabitler</td></tr><tr><td>Kurucu</td><td>olabilir</td><td>olamaz</td></tr><tr><td>Metotlar</td><td>soyut + somut, her erişim düzeyi</td><td>public abstract (+ default, static)</td></tr><tr><td>İlişki</td><td>“bir türüdür” (is-a)</td><td>“yapabilir” (can-do)</td></tr></table></div>\n\n**Ne zaman hangisi?** Yakından ilişkili sınıflar ortak **kod ve durum** paylaşacaksa **soyut sınıf** (Sekil → Daire, Kare). Birbiriyle ilgisiz sınıflara ortak bir **yetenek** kazandırılacaksa **arayüz** (Kuş, Uçak ve Drone hepsi Ucabilir).",
+ d: {type: "venn", la: "Soyut sınıf", lb: "Arayüz", a: "kurucu, örnek alanları, tek kalıtım", b: "çoklu uygulama, yalnız sabit alan", both: "örneklenemez, soyut metot içerir"},
+ c: ["Birbiriyle ilgisiz sınıflara ortak bir yetenek kazandırmak için en uygun yapı hangisidir?", ["Arayüz", "Soyut sınıf", "final sınıf"], 0, "Arayüz “yapabilir” ilişkisini tanımlar ve çoklu uygulanabilir."]}
+],
+cards: [
+["abstract sınıf", "new ile örneklenemez; kalıtım için temel; soyut + somut metot içerebilir."],
+["abstract metot", "Gövdesiz; alt somut sınıf geçersiz kılmak zorunda."],
+["Bir soyut metot varsa", "Sınıf da abstract olmak zorundadır."],
+["interface", "Sözleşme; sınıf implements ile uygular."],
+["Arayüz metotları (varsayılan)", "public abstract."],
+["Arayüz alanları (varsayılan)", "public static final (sabit)."],
+["Çoklu kalıtım yerine", "Bir sınıf birden çok arayüzü uygulayabilir."],
+["default metot", "Java 8; arayüzde gövdeli, isteğe bağlı ezilir."],
+["İşlevsel arayüz", "Tek soyut metotlu arayüz; lambda ile uygulanır."],
+["is-a / can-do", "Soyut sınıf is-a, arayüz can-do ilişkisi."]
+],
+quiz: [
+["Bir sınıfın arayüzü uygulaması için kullanılan anahtar sözcük hangisidir?", ["implements", "extends", "interface", "abstract", "uses"], 0, "class X implements Y."],
+["Aşağıdakilerden hangisi arayüzlerin özelliklerinden biri değildir?", ["Kurucu metot içerebilir", "Bir sınıf birden çok arayüzü uygulayabilir", "Alanları sabittir", "Nesnesi oluşturulamaz", "Başka arayüzden türeyebilir"], 0, "Arayüzlerin kurucusu olmaz."],
+["İçinde en az bir soyut metot bulunan sınıf nasıl tanımlanmalıdır?", ["abstract", "final", "static", "interface", "private"], 0, "Soyut metot içeren sınıf abstract olmalıdır."],
+["Soyut bir üst sınıftan türeyen somut alt sınıf için aşağıdakilerden hangisi zorunludur?", ["Tüm soyut metotları geçersiz kılmak", "Yeni bir kurucu yazmamak", "Tüm alanları private yapmak", "Bir arayüz uygulamak", "final olarak tanımlanmak"], 0, "Aksi hâlde alt sınıf da abstract olmalıdır."],
+["class Kus extends Hayvan implements Ucabilir, Otabilir tanımı için hangisi doğrudur?", ["Kus bir sınıftan kalıtım alır ve iki arayüzü uygular", "Kus üç sınıftan kalıtım alır", "Derleme hatası verir, çünkü çoklu implements yasaktır", "Hayvan bir arayüz olmalıdır", "Ucabilir bir soyut sınıftır"], 0, "Tek extends, çoklu implements geçerlidir."],
+["Yalnızca tek bir soyut metodu olan ve lambda ifadeleriyle uygulanabilen arayüze ne ad verilir?", ["İşlevsel arayüz", "İşaretleyici arayüz", "Soyut arayüz", "Varsayılan arayüz", "Kapalı arayüz"], 0, "Runnable ve Comparator işlevsel arayüzlerdir."],
+["abstract class Sekil { } için Sekil s = new Sekil(); ifadesi ne sonuç verir?", ["Derleme hatası", "Boş bir Sekil nesnesi oluşur", "Çalışma zamanında NullPointerException", "Otomatik olarak alt sınıf oluşturulur", "Uyarı verir ama çalışır"], 0, "Soyut sınıf örneklenemez."],
+["Aşağıdakilerden hangisi soyut sınıfın arayüzden farklı olarak sahip olabileceği bir özelliktir?", ["Örnek alanları ve kurucu", "Soyut metot", "Referans türü olarak kullanılma", "Kalıtım yoluyla kullanılma", "Sabit tanımlama"], 0, "Arayüzde kurucu ve örnek alanı bulunmaz."]
+]
+},
+{
+title: "Java'da Kural Dışı Durum İnceleme", freq: 2,
+hook: "Kullanıcı yaşını sorduğun kutuya “yirmi” yazdı, ya da sıfıra bölme oldu. Program çöküp kapanmalı mı, yoksa “Lütfen sayı girin” deyip devam mı etmeli? Kural dışı durum yönetimi programı kırılgan olmaktan kurtarır.",
+focus: ["Kural dışı durum (exception) kavramı; hata (Error) ile farkı", "Throwable hiyerarşisi: Error, Exception, RuntimeException", "Denetlenen (checked) ve denetlenmeyen (unchecked) kural dışı durumlar", "try, catch, finally blokları ve çalışma sırası; çoklu catch", "throw ve throws farkı", "Kendi kural dışı durum sınıfını yazmak; sık görülen exception türleri"],
+lessons: [
+{h: "Kural dışı durum nedir?", t: "**Kural dışı durum (exception, istisna)**, programın **çalışması sırasında** normal akışı bozan olaydır: sıfıra bölme, olmayan dosyayı açma, dizide sınır dışına çıkma. Ele alınmazsa program bir **yığın izi (stack trace)** basarak sonlanır.\n\nJava'da tüm bu olaylar **Throwable** sınıfından türeyen **nesnelerdir**:\n\n**Error**: JVM düzeyinde, programın genellikle **kurtaramayacağı** ciddi sorunlar (OutOfMemoryError, StackOverflowError). Yakalanması beklenmez.\n\n**Exception**: Programın yakalayıp **ele alabileceği** durumlar. Bunun özel bir alt dalı **RuntimeException**'dır.\n\n**Sözdizimi (syntax) hataları** ise exception değildir; derleyici bunları programı çalıştırmadan yakalar.",
+ d: {type: "tree", root: "Throwable", kids: ["Error (OutOfMemory, StackOverflow)", "Exception: IOException, SQLException… (checked)", "RuntimeException: Arithmetic, NullPointer… (unchecked)"]},
+ c: ["Java'da tüm hata ve kural dışı durum sınıflarının en üstteki ortak atası hangisidir?", ["Throwable", "Exception", "Error"], 0, "Error ve Exception Throwable'dan türer."]},
+{h: "Checked ve unchecked", t: "**Denetlenen (checked) kural dışı durumlar**: Exception'dan türeyen ama RuntimeException olmayanlardır (**IOException, FileNotFoundException, SQLException, ClassNotFoundException**). Derleyici bunları **denetler**: ya **try-catch** ile yakalamalı ya da metot imzasında **throws** ile bildirmelisin; yoksa **derleme hatası** alırsın. Genellikle programın dışındaki koşullardan (dosya, ağ, veritabanı) kaynaklanır.\n\n**Denetlenmeyen (unchecked)**: **RuntimeException** ve alt sınıfları ile Error'lar. Derleyici zorlamaz; çoğunlukla **programcı hatasından** kaynaklanır.\n\n<div class=\"tbl\"><table><tr><th>Exception</th><th>Ne zaman?</th></tr><tr><td>ArithmeticException</td><td>tamsayıyı sıfıra bölme</td></tr><tr><td>NullPointerException</td><td>null referans üzerinden erişim</td></tr><tr><td>ArrayIndexOutOfBoundsException</td><td>geçersiz dizi indeksi</td></tr><tr><td>NumberFormatException</td><td>Integer.parseInt(\"abc\")</td></tr><tr><td>ClassCastException</td><td>uyumsuz türe çevirme</td></tr><tr><td>InputMismatchException</td><td>Scanner'da beklenmeyen tür</td></tr></table></div>",
+ tip: "Double sıfıra bölmede exception oluşmaz: 5.0 / 0 = Infinity. ArithmeticException yalnızca tamsayı bölmesinde.",
+ c: ["Derleyicinin yakalanmasını veya throws ile bildirilmesini zorunlu kıldığı kural dışı durum hangisidir?", ["IOException", "NullPointerException", "ArithmeticException"], 0, "IOException checked bir kural dışı durumdur."]},
+{h: "try, catch, finally", t: "<pre class=\"code\">try {\n  int a = Integer.parseInt(metin);\n  System.out.println(100 / a);\n} catch (NumberFormatException e) {\n  System.out.println(\"Sayı girin\");\n} catch (ArithmeticException e) {\n  System.out.println(\"Sıfıra bölünemez\");\n} finally {\n  System.out.println(\"Bitti\");\n}</pre>\n\n**try**: hata çıkabilecek kod. Hata oluştuğu anda try'ın **kalan satırları atlanır** ve uygun **catch** bloğuna geçilir. **catch**: belirli türdeki kural dışı durumu yakalar; e.getMessage() açıklamayı verir. Birden çok catch'te **ilk uyan** çalışır; bu yüzden **alt sınıflar önce**, genel Exception **en sona** yazılmalıdır (tersi derleme hatası verir). Java 7'den beri <code>catch (A | B e)</code> çoklu yakalama da mümkün.\n\n**finally**: hata olsa da olmasa da (catch'te return olsa bile) **her zaman çalışır**; dosya, bağlantı kapatma gibi temizlik işleri için kullanılır. Java 7'deki **try-with-resources** <code>try (Scanner s = new Scanner(f)) {…}</code> kaynağı otomatik kapatır.",
+ d: {type: "flow", items: ["try bloğu", "hata var mı?", "evet: uygun catch", "her durumda: finally", "programa devam"]},
+ ex: "metin = \"0\" ise: parseInt başarılı (a = 0), 100 / 0 ArithmeticException fırlatır, “Sıfıra bölünemez” ve “Bitti” yazılır. metin = \"5\" ise: 20 ve “Bitti” yazılır.",
+ c: ["try-catch-finally yapısında, hata oluşsa da oluşmasa da her zaman çalışan blok hangisidir?", ["finally", "catch", "try"], 0, "finally temizlik işleri içindir."]},
+{h: "throw, throws ve özel exception", t: "**throw**: Bir kural dışı durumu **elle fırlatır**; metot gövdesinde, tek bir nesneyle kullanılır.\n\n**throws**: Metodun **imzasında**, bu metodun hangi kural dışı durumları fırlatabileceğini **bildirir**; ele alma işini çağırana bırakır. Birden çok tür virgülle yazılabilir.\n\n<pre class=\"code\">class YetersizBakiyeException extends Exception {\n  YetersizBakiyeException(String m) { super(m); }\n}\nvoid cek(double t) throws YetersizBakiyeException {\n  if (t &gt; bakiye)\n    throw new YetersizBakiyeException(\"Bakiye yetersiz\");\n  bakiye -= t;\n}</pre>\n\n**Özel (kullanıcı tanımlı) kural dışı durum** yazmak için **Exception**'dan (checked olsun) veya **RuntimeException**'dan (unchecked olsun) kalıtım alınır.",
+ d: {type: "cols", cols: [{h: "throw", items: ["metot gövdesinde", "nesne fırlatır", "throw new X()"]}, {h: "throws", items: ["metot imzasında", "türleri bildirir", "void m() throws X, Y"]}], sep: "≠"},
+ c: ["Bir metodun imzasında, o metodun fırlatabileceği kural dışı durumları bildirmek için hangi sözcük kullanılır?", ["throws", "throw", "catch"], 0, "throw fırlatır, throws bildirir."]}
+],
+cards: [
+["Exception", "Çalışma sırasında normal akışı bozan, ele alınabilen olay."],
+["Error", "JVM düzeyi ciddi sorun (OutOfMemoryError); genelde yakalanmaz."],
+["Throwable", "Error ve Exception'ın ortak üst sınıfı."],
+["Checked", "Derleyici zorunlu tutar: try-catch ya da throws. Örn. IOException."],
+["Unchecked", "RuntimeException ve alt sınıfları; derleyici zorlamaz."],
+["ArithmeticException", "Tamsayıyı sıfıra bölme."],
+["NumberFormatException", "Sayıya çevrilemeyen metni parse etmek."],
+["catch sırası", "Özelden genele; Exception en sonda."],
+["finally", "Her durumda çalışır; kaynak kapatma."],
+["throw / throws", "throw gövdede fırlatır; throws imzada bildirir."],
+["Özel exception", "Exception (checked) veya RuntimeException (unchecked) sınıfından türetilir."]
+],
+quiz: [
+["Aşağıdakilerden hangisi denetlenmeyen (unchecked) bir kural dışı durumdur?", ["NullPointerException", "IOException", "FileNotFoundException", "SQLException", "ClassNotFoundException"], 0, "NullPointerException RuntimeException'dan türer."],
+["int x = 10 / 0; ifadesi çalıştırıldığında hangi kural dışı durum oluşur?", ["ArithmeticException", "NumberFormatException", "NullPointerException", "IOException", "Oluşmaz, sonuç Infinity olur"], 0, "Tamsayı sıfıra bölmesi ArithmeticException verir."],
+["Integer.parseInt(\"12a\") ifadesi hangi kural dışı durumu fırlatır?", ["NumberFormatException", "ArithmeticException", "ClassCastException", "InputMismatchException", "IOException"], 0, "Metin geçerli bir sayı değildir."],
+["Birden çok catch bloğu olan yapıda catch blokları nasıl sıralanmalıdır?", ["Alt (özel) sınıflardan üst (genel) sınıflara", "Genelden özele", "Alfabetik", "Sıra önemsizdir", "Checked olanlar sonda"], 0, "Genel Exception önce yazılırsa özel catch'lere ulaşılamaz, derleme hatası olur."],
+["try { System.out.print(\"A\"); int y = 5 / 0; System.out.print(\"B\"); } catch (ArithmeticException e) { System.out.print(\"C\"); } finally { System.out.print(\"D\"); } kodunun çıktısı nedir?", ["ACD", "ABCD", "ABD", "AD", "CD"], 0, "Hata anında try'ın kalanı (B) atlanır; catch (C) ve finally (D) çalışır."],
+["Bir kural dışı durum nesnesini programcının elle oluşturup fırlatması için hangi deyim kullanılır?", ["throw", "throws", "try", "catch", "finally"], 0, "throw new X(...)."],
+["Aşağıdakilerden hangisi programın genellikle kurtaramayacağı, Error sınıfından türeyen bir durumdur?", ["OutOfMemoryError", "IOException", "ArithmeticException", "NumberFormatException", "SQLException"], 0, "Bellek tükenmesi JVM düzeyinde bir Error'dır."],
+["Kendi checked kural dışı durum sınıfını yazmak isteyen bir programcı hangi sınıftan kalıtım almalıdır?", ["Exception", "RuntimeException", "Error", "Object", "Throwable dışındaki herhangi bir sınıf"], 0, "Exception'dan türeyen (RuntimeException olmayan) sınıflar checked'dır."]
+]
+},
+{
+title: "Java'da Kullanıcı Arayüzü Tabanlı Programlama", freq: 2,
+hook: "Siyah konsol ekranı programcıya yeter ama kullanıcı pencere, düğme ve kutu ister. Java'da Swing ile birkaç satırda pencere açıp “Hesapla” düğmesine tıklayınca sonucu gösterebilirsin.",
+focus: ["GUI kavramı; AWT, Swing ve JavaFX", "Swing bileşenleri: JFrame, JPanel, JLabel, JButton, JTextField, JTextArea, JCheckBox, JRadioButton, JComboBox, JList, JOptionPane", "Kapsayıcı (container) ve bileşen (component) ilişkisi", "Yerleşim yöneticileri: FlowLayout, BorderLayout, GridLayout", "Olay tabanlı programlama: olay kaynağı, ActionEvent, ActionListener, actionPerformed", "NetBeans ile görsel tasarım"],
+lessons: [
+{h: "AWT, Swing, JavaFX", t: "**Grafik kullanıcı arayüzü (GUI)**, kullanıcının pencere, düğme, menü gibi görsel öğelerle programla etkileşim kurmasını sağlar.\n\nJava'da üç GUI kütüphanesi vardır: **AWT (Abstract Window Toolkit)** ilk kütüphanedir (java.awt); bileşenleri işletim sisteminin kendi bileşenlerini kullanır, bu yüzden **ağır (heavyweight)** bileşen denir. **Swing** (javax.swing) AWT'nin üzerine kurulmuştur; bileşenleri tamamen Java ile çizildiğinden **hafif (lightweight)** ve her platformda aynı görünümlüdür; sınıf adları **J** harfiyle başlar (JButton). **JavaFX** daha yeni, modern görünümlü kütüphanedir.\n\nGUI'de iki tür öğe vardır: **kapsayıcılar (container)** başka bileşenleri içerir (**JFrame** = ana pencere, **JPanel** = gruplama paneli, JDialog). **Bileşenler (component)** ise düğme, etiket gibi öğelerdir; kapsayıcıya **add()** ile eklenir.",
+ d: {type: "layers", items: ["JFrame (üst düzey pencere)", "JPanel (gruplama kapsayıcısı)", "JLabel · JTextField · JButton (bileşenler)"], note: "Bileşenler panele, panel pencereye add() ile eklenir"},
+ c: ["Swing'de bir uygulamanın ana penceresini oluşturmak için kullanılan sınıf hangisidir?", ["JFrame", "JButton", "JLabel"], 0, "JFrame üst düzey kapsayıcıdır."]},
+{h: "Temel Swing bileşenleri", t: "<div class=\"tbl\"><table><tr><th>Bileşen</th><th>İşlevi</th></tr><tr><td>JLabel</td><td>salt okunur metin / resim etiketi</td></tr><tr><td>JButton</td><td>tıklanabilir düğme</td></tr><tr><td>JTextField</td><td>tek satırlık metin girişi</td></tr><tr><td>JPasswordField</td><td>parola girişi (karakterleri gizler)</td></tr><tr><td>JTextArea</td><td>çok satırlı metin</td></tr><tr><td>JCheckBox</td><td>onay kutusu, birden çok seçim</td></tr><tr><td>JRadioButton + ButtonGroup</td><td>grup içinde tek seçim</td></tr><tr><td>JComboBox</td><td>açılır liste</td></tr><tr><td>JList</td><td>liste kutusu</td></tr><tr><td>JOptionPane</td><td>hazır ileti / giriş iletişim kutusu</td></tr></table></div>\n\n<pre class=\"code\">JFrame f = new JFrame(\"Hesap Makinesi\");\nf.setSize(300, 200);\nf.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\nf.add(new JLabel(\"Merhaba\"));\nf.setVisible(true);</pre>\n\nJTextField'daki metin **getText()** ile okunur, **setText()** ile yazılır; okunan değer String olduğu için sayıya **Integer.parseInt** ile çevrilir. <code>JOptionPane.showMessageDialog(null, \"Kaydedildi\")</code> ileti kutusu, <code>showInputDialog</code> giriş kutusu açar.",
+ tip: "setVisible(true) unutulursa pencere görünmez. Radyo düğmelerinde tek seçim için ButtonGroup gerekir.",
+ c: ["Kullanıcıdan tek satırlık metin girişi almak için hangi Swing bileşeni kullanılır?", ["JTextField", "JLabel", "JTextArea"], 0, "JTextArea çok satırlıdır, JLabel yalnızca gösterir."]},
+{h: "Yerleşim yöneticileri", t: "**Yerleşim yöneticisi (layout manager)** bileşenlerin kapsayıcı içinde nasıl dizileceğini ve pencere boyutu değişince nasıl yeniden konumlanacağını belirler. <code>panel.setLayout(new GridLayout(2, 3));</code>\n\n**FlowLayout**: Bileşenleri soldan sağa, satır dolunca alt satıra dizer; **JPanel'in varsayılanıdır**.\n\n**BorderLayout**: Kapsayıcıyı beş bölgeye ayırır: **NORTH, SOUTH, EAST, WEST, CENTER**; **JFrame'in varsayılanıdır**. Bölge belirtilmezse CENTER'a eklenir.\n\n**GridLayout**: Satır × sütun eşit boyutlu hücrelerden oluşan ızgara (hesap makinesi tuşları).\n\nAyrıca **BoxLayout** (tek satır/sütun), **GridBagLayout** (esnek ızgara), **CardLayout** (üst üste kartlar) vardır. setLayout(null) ile **mutlak konumlandırma** (setBounds) yapılabilir ama boyut değişince bozulur.",
+ d: {type: "cols", cols: [{h: "FlowLayout", items: ["soldan sağa akış", "JPanel varsayılanı"]}, {h: "BorderLayout", items: ["N, S, E, W, CENTER", "JFrame varsayılanı"]}, {h: "GridLayout", items: ["eşit hücreli ızgara", "satır × sütun"]}]},
+ c: ["Kapsayıcıyı kuzey, güney, doğu, batı ve merkez olmak üzere beş bölgeye ayıran yerleşim yöneticisi hangisidir?", ["BorderLayout", "FlowLayout", "GridLayout"], 0, "BorderLayout JFrame'in varsayılanıdır."]},
+{h: "Olay tabanlı programlama", t: "GUI programları **olay tabanlıdır (event-driven)**: program bekler, kullanıcı bir şey yaptığında (tıklama, tuşa basma, fare hareketi) bir **olay (event)** oluşur ve ona bağlı kod çalışır.\n\nÜç parça vardır: **Olay kaynağı (event source)**: olayı üreten bileşen (JButton). **Olay nesnesi**: olayın bilgisini taşır (**ActionEvent**, MouseEvent, KeyEvent). **Dinleyici (listener)**: olayı bekleyen ve tepki veren nesne; bir **arayüzü uygular** (**ActionListener**, MouseListener, KeyListener).\n\n<pre class=\"code\">JButton btn = new JButton(\"Hesapla\");\nbtn.addActionListener(new ActionListener() {\n  public void actionPerformed(ActionEvent e) {\n    int a = Integer.parseInt(txtA.getText());\n    int b = Integer.parseInt(txtB.getText());\n    lblSonuc.setText(\"Toplam: \" + (a + b));\n  }\n});\n// Java 8 lambda ile kısaca:\nbtn.addActionListener(e -&gt; lblSonuc.setText(\"Tıklandı\"));</pre>\n\nDüğme tıklanınca **ActionListener** arayüzünün tek metodu **actionPerformed(ActionEvent e)** çalışır. Dinleyici bileşene **addXxxListener** ile kaydedilir. **NetBeans** gibi IDE'lerde bileşenler sürükle-bırak ile yerleştirilir, düğmeye çift tıklayınca actionPerformed iskeleti otomatik oluşturulur.",
+ d: {type: "flow", items: ["kullanıcı tıklar", "JButton (olay kaynağı)", "ActionEvent nesnesi", "ActionListener.actionPerformed()", "etiket güncellenir"]},
+ c: ["JButton tıklandığında çalışan metot hangisidir?", ["actionPerformed", "mouseMoved", "keyPressed"], 0, "ActionListener arayüzünün metodu actionPerformed'dir."]}
+],
+cards: [
+["GUI kütüphaneleri", "AWT (ağır), Swing (hafif, J ile başlar), JavaFX (modern)."],
+["JFrame", "Ana pencere; üst düzey kapsayıcı."],
+["JPanel", "Bileşenleri gruplayan kapsayıcı."],
+["JTextField / JTextArea", "Tek satır / çok satır metin girişi."],
+["getText / setText", "Bileşendeki metni okur / yazar."],
+["JOptionPane", "Hazır ileti ve giriş iletişim kutuları."],
+["FlowLayout", "Soldan sağa akış; JPanel varsayılanı."],
+["BorderLayout", "5 bölge (N, S, E, W, CENTER); JFrame varsayılanı."],
+["GridLayout", "Eşit hücreli satır × sütun ızgara."],
+["Olay tabanlı programlama", "Olay kaynağı + olay nesnesi + dinleyici."],
+["ActionListener", "Düğme olayını dinler; metodu actionPerformed(ActionEvent e)."]
+],
+quiz: [
+["Swing bileşenlerinin AWT bileşenlerinden temel farkı nedir?", ["Tamamen Java ile çizilen hafif bileşenler olmaları", "İşletim sisteminin bileşenlerini kullanmaları", "Yalnızca Windows'ta çalışmaları", "Olay desteği olmaması", "Konsolda çalışmaları"], 0, "Swing lightweight, AWT heavyweight bileşenler kullanır."],
+["JFrame için varsayılan yerleşim yöneticisi hangisidir?", ["BorderLayout", "FlowLayout", "GridLayout", "BoxLayout", "CardLayout"], 0, "JPanel'in varsayılanı ise FlowLayout'tur."],
+["Bir grup içinden yalnızca bir seçeneğin seçilebilmesi için radyo düğmeleri hangi yapıya eklenmelidir?", ["ButtonGroup", "JPanel", "JComboBox", "JList", "GridLayout"], 0, "ButtonGroup aynı anda tek seçim sağlar."],
+["Kullanıcının bir düğmeye tıklaması sonucu oluşan olay nesnesi hangisidir?", ["ActionEvent", "KeyEvent", "WindowEvent", "TextEvent", "FocusEvent"], 0, "Düğme tıklaması ActionEvent üretir."],
+["JTextField'a girilen \"25\" değerini tamsayı olarak kullanmak için hangisi gerekir?", ["Integer.parseInt(txt.getText())", "txt.getInt()", "(int) txt", "txt.setText(25)", "String.valueOf(txt)"], 0, "getText String döndürür; parseInt ile tamsayıya çevrilir."],
+["Hesap makinesi tuşları gibi eşit boyutlu hücrelerden oluşan düzen için en uygun yerleşim yöneticisi hangisidir?", ["GridLayout", "FlowLayout", "BorderLayout", "CardLayout", "Mutlak konumlandırma"], 0, "GridLayout satır × sütun ızgara oluşturur."],
+["Ekrana hazır bir bilgi mesajı kutusu göstermek için hangi sınıf kullanılır?", ["JOptionPane", "JFrame", "JLabel", "JTextArea", "JScrollPane"], 0, "JOptionPane.showMessageDialog ileti kutusu açar."],
+["Olay tabanlı programlamada olayı bekleyen ve gerçekleştiğinde tepki veren nesneye ne ad verilir?", ["Dinleyici (listener)", "Olay kaynağı", "Kapsayıcı", "Yerleşim yöneticisi", "Bileşen"], 0, "Dinleyici, ilgili listener arayüzünü uygular."]
+]
+}
+]
+});
